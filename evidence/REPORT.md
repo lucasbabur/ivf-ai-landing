@@ -33,3 +33,11 @@ The reviewer passed the page on all three counts: beautiful, biotech and red-dom
 - The bar chart is labelled as illustrative of the relative +25%.
 - The "pair score" readouts in the microscope graphic and the hero animation are UI decoration, not claimed results.
 - There are no fake clinics, partners, citations or testimonials. The founder bio says only "founder".
+
+# T4 report: Zygos 2.0 (Match + Lab platform), 2026-12-10
+
+- **Why:** Millena's Dec 9 WhatsApp thesis (egg-donation coordination: fragmented market, hidden fees, gap between "family picks donor" and "clinic starts cycle"). Lucas chose both tracks at equal weight, published live.
+- **Match demo** (`match/`, commit ae46c98): 18 synthetic donor PDFs → Claude Opus 5.5 extraction with verbatim evidence (`match/pipeline/extract.py`) → browser rules (`match/rules.js`: FDA 1271.80/.85 panel + 30-day window, ASRM age, carrier match, signatures, quote vs invoice). Retrieval date is adjustable and every window is recomputed.
+- **Landing** (commit 0663c66): removed the unsupported "+25% compatibility" claim. The prototype's report shows the pair score has no interaction term. Lab now shows measured held-out metrics (sperm macro-F1 0.885, n=44; embryo AUC 0.854, n=279). Market numbers were checked against primary pages (SART 2023 sum 20,024; 21 CFR 1271.80(b)(1); Manchester/Cryos 2.5%).
+- **Lab** (zygos-prototype 49e727f): `docs/COMPATIBILITY_STUDY.md`, an ICSI-pair study design with a joint-vs-additive kill criterion.
+- **Checks:** live URLs 200 (index, match/, data JSON, rules.js, PDFs); no console errors; scrollWidth 1440/375 at both widths; screenshots read at 1440 and 375; live interaction verified (+7d on case 02 flips the panel to expired; items to chase go from 15 to 21). `evidence/t4-live-match-1440.png`.
