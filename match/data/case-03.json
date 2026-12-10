@@ -1,0 +1,286 @@
+{
+  "id": "case-03",
+  "title": "Donor ZG-2103 → Family L.",
+  "story": "A lab report that may not be hers, an unsigned contract and a fee nobody quoted.",
+  "matched_on": "2026-11-28",
+  "planned_retrieval": "2027-02-03",
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-10T04:19:50+00:00",
+  "docs": [
+    {
+      "file": "docs/case-03/01-donor-profile.pdf",
+      "title": "Donor Profile and Medical History Summary",
+      "doc_type": "donor_profile",
+      "subject_name": "Julia Andrade Souza",
+      "subject_dob": "2000-06-21",
+      "issuer": "Bloom Donor Partners (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Julia Andrade Souza, DOB 2000-06-21, donor code ZG-2103",
+          "status": "info",
+          "date": null,
+          "evidence": "Legal name Julia Andrade Souza Date of birth 2000-06-21"
+        },
+        {
+          "check_id": "medical_history",
+          "value": "Completed and signed",
+          "status": "ok",
+          "date": "2026-11-29",
+          "evidence": "Medical history questionnaire Completed and signed 2026-11-29"
+        },
+        {
+          "check_id": "risk_screening",
+          "value": "Completed, no exclusion criteria",
+          "status": "ok",
+          "date": "2026-11-29",
+          "evidence": "Travel / risk-behavior screening Completed 2026-11-29, no exclusion criteria"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Document marked as synthetic demo document (fictional people and organizations).",
+        "Height / BMI 5'8\" / 20.5; prior donations: None.",
+        "Reviewed by agency nurse M. Ortiz, RN."
+      ]
+    },
+    {
+      "file": "docs/case-03/02-ovarian-reserve.pdf",
+      "title": "Ovarian Reserve Assessment",
+      "doc_type": "ovarian_reserve",
+      "subject_name": "Julia Andrade Souza",
+      "subject_dob": "2000-06-21",
+      "issuer": "Harbor Fertility Center (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Julia Andrade Souza, DOB 2000-06-21",
+          "status": "info",
+          "date": null,
+          "evidence": "Patient Julia Andrade Souza, DOB 2000-06-21"
+        },
+        {
+          "check_id": "amh",
+          "value": "4.8 ng/mL (above reference 1.0–4.0)",
+          "status": "abnormal",
+          "date": "2026-12-02",
+          "evidence": "AMH 4.8 ng/mL (above reference 1.0–4.0)"
+        },
+        {
+          "check_id": "afc",
+          "value": "31",
+          "status": "info",
+          "date": "2026-12-02",
+          "evidence": "Antral follicle count 31"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Assessment: \"High reserve; protocol to account for OHSS risk\" — stimulation protocol should account for OHSS risk.",
+        "No reference range stated for antral follicle count.",
+        "Signed: Dr. L. Watanabe, MD; visit date 2026-12-02.",
+        "Document marked as synthetic demo document with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-03/03-infectious-disease-panel.pdf",
+      "title": "Donor Infectious Disease Testing Report",
+      "doc_type": "infectious_disease",
+      "subject_name": "Julia A. Souza",
+      "subject_dob": "2000-02-16",
+      "issuer": "Meridian Clinical Laboratories (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Julia A. Souza, DOB 2000-02-16",
+          "status": "info",
+          "date": null,
+          "evidence": "Patient Julia A. Souza, DOB 2000-02-16"
+        },
+        {
+          "check_id": "idt_hiv",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-04",
+          "evidence": "HIV-1/2 antibody + HIV-1 NAT Non-reactive"
+        },
+        {
+          "check_id": "idt_hbv",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-04",
+          "evidence": "HBsAg / anti-HBc / HBV NAT Non-reactive"
+        },
+        {
+          "check_id": "idt_hcv",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-04",
+          "evidence": "HCV antibody + HCV NAT Non-reactive"
+        },
+        {
+          "check_id": "idt_syphilis",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-04",
+          "evidence": "Syphilis Non-reactive"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Report does not include chlamydia or gonorrhea results; these tests are not covered by this document.",
+        "Specimen collected 2026-12-04; report date 2026-12-07.",
+        "Document is marked as a synthetic demo document with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-03/04-genetic-screening.pdf",
+      "title": "Expanded Carrier Screening and Karyotype",
+      "doc_type": "genetic",
+      "subject_name": "Julia Andrade Souza",
+      "subject_dob": "2000-06-21",
+      "issuer": "Helix Carrier Diagnostics (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Julia Andrade Souza, DOB 2000-06-21",
+          "status": "info",
+          "date": null,
+          "evidence": "Patient Julia Andrade Souza, DOB 2000-06-21"
+        },
+        {
+          "check_id": "carrier_screen",
+          "value": "No pathogenic variants detected",
+          "status": "ok",
+          "date": "2026-11-30",
+          "evidence": "Collected 2026-11-30 Result No pathogenic variants detected"
+        },
+        {
+          "check_id": "karyotype",
+          "value": "Pending, expected 2026-12-18",
+          "status": "pending",
+          "date": "2026-11-30",
+          "evidence": "Karyotype Pending, expected 2026-12-18"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Karyotype result is still pending; expected 2026-12-18.",
+        "Results reviewed by certified genetic counselor J. Park, CGC.",
+        "Document is marked as a synthetic demo document with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-03/05-psychological-evaluation.pdf",
+      "title": "Psychological Evaluation of Oocyte Donor",
+      "doc_type": "psych_eval",
+      "subject_name": "Julia Andrade Souza",
+      "subject_dob": null,
+      "issuer": "Dr. S. Haddad, PhD, Licensed Psychologist (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Julia Andrade Souza",
+          "status": "info",
+          "date": null,
+          "evidence": "Donor Julia Andrade Souza"
+        },
+        {
+          "check_id": "psych_eval",
+          "value": "No contraindication to donation identified",
+          "status": "ok",
+          "date": "2026-12-03",
+          "evidence": "Evaluation date 2026-12-03 Conclusion No contraindication to donation identified Signed: S. Haddad, PhD."
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Document is marked as a synthetic demo document with fictional people and organizations.",
+        "No donor date of birth is stated on the evaluation."
+      ]
+    },
+    {
+      "file": "docs/case-03/06-legal-and-fees.pdf",
+      "title": "Donor Agreement Status and Invoice",
+      "doc_type": "legal_fees",
+      "subject_name": null,
+      "subject_dob": null,
+      "issuer": "Bloom Donor Partners (fictional)",
+      "items": [
+        {
+          "check_id": "agreement_donor_signed",
+          "value": "Signed by donor 2026-12-05",
+          "status": "ok",
+          "date": "2026-12-05",
+          "evidence": "Donor agreement Signed by donor 2026-12-05; intended parents signature pending"
+        },
+        {
+          "check_id": "agreement_parents_signed",
+          "value": "Pending",
+          "status": "pending",
+          "date": null,
+          "evidence": "Donor agreement Signed by donor 2026-12-05; intended parents signature pending"
+        },
+        {
+          "check_id": "insurance",
+          "value": "Donor complication insurance charged USD 450 (policy details not stated)",
+          "status": "info",
+          "date": null,
+          "evidence": "Donor complication insurance USD 450"
+        },
+        {
+          "check_id": "legal_counsel",
+          "value": "Legal fees (both parties) charged USD 3,000 (counsel details not stated)",
+          "status": "info",
+          "date": null,
+          "evidence": "Legal fees (both parties) USD 3,000"
+        }
+      ],
+      "fee_lines": [
+        {
+          "label": "Donor compensation",
+          "amount_usd": 10000.0,
+          "evidence": "Donor compensation USD 10,000"
+        },
+        {
+          "label": "Agency matching fee",
+          "amount_usd": 9500.0,
+          "evidence": "Agency matching fee USD 9,500"
+        },
+        {
+          "label": "Case coordination fee",
+          "amount_usd": 6000.0,
+          "evidence": "Case coordination fee USD 6,000"
+        },
+        {
+          "label": "Donor screening (clinic)",
+          "amount_usd": 7500.0,
+          "evidence": "Donor screening (clinic) USD 7,500"
+        },
+        {
+          "label": "Donor complication insurance",
+          "amount_usd": 450.0,
+          "evidence": "Donor complication insurance USD 450"
+        },
+        {
+          "label": "Legal fees (both parties)",
+          "amount_usd": 3000.0,
+          "evidence": "Legal fees (both parties) USD 3,000"
+        }
+      ],
+      "quoted_total_usd": 22950.0,
+      "notes": [
+        "Invoiced fee lines sum to USD 36,450, which exceeds the quote signed by intended parents (USD 22,950, signed 2026-11-28) by USD 13,500.",
+        "Intended parents have not yet signed the donor agreement, but an invoice was issued 2026-12-06.",
+        "Document does not name the donor or give a date of birth.",
+        "Legal fees line covers 'both parties'; the document does not state whether the donor has independent counsel.",
+        "Invoice issued 2026-12-06."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "id": "case-02",
+  "title": "Donor ZG-2077 → Family O.",
+  "story": "Carrier-positive donor; the partner screen that clears it is missing.",
+  "matched_on": "2026-11-20",
+  "planned_retrieval": "2027-01-05",
+  "model": "claude-opus-5-5",
+  "extracted_at": "2026-12-10T04:19:20+00:00",
+  "docs": [
+    {
+      "file": "docs/case-02/01-donor-profile.pdf",
+      "title": "Donor Profile and Medical History Summary",
+      "doc_type": "donor_profile",
+      "subject_name": "Marisol Vega",
+      "subject_dob": "1993-08-02",
+      "issuer": "Bloom Donor Partners (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Marisol Vega, DOB 1993-08-02",
+          "status": "info",
+          "date": null,
+          "evidence": "Legal name Marisol Vega Date of birth 1993-08-02"
+        },
+        {
+          "check_id": "medical_history",
+          "value": "Completed and signed",
+          "status": "ok",
+          "date": "2026-11-21",
+          "evidence": "Medical history questionnaire Completed and signed 2026-11-21"
+        },
+        {
+          "check_id": "risk_screening",
+          "value": "Completed, no exclusion criteria",
+          "status": "ok",
+          "date": "2026-11-21",
+          "evidence": "Travel / risk-behavior screening Completed 2026-11-21, no exclusion criteria"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Donor code ZG-2077",
+        "Prior donations: One cycle, 2024, no complications",
+        "Height / BMI 5'5\" / 24.0",
+        "Reviewed by agency nurse M. Ortiz, RN, 2026-11-22",
+        "Document marked as synthetic demo document with fictional people and organizations"
+      ]
+    },
+    {
+      "file": "docs/case-02/02-ovarian-reserve.pdf",
+      "title": "Ovarian Reserve Assessment",
+      "doc_type": "ovarian_reserve",
+      "subject_name": "Marisol Vega",
+      "subject_dob": "1993-08-02",
+      "issuer": "Harbor Fertility Center (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Marisol Vega, DOB 1993-08-02",
+          "status": "info",
+          "date": null,
+          "evidence": "Patient Marisol Vega, DOB 1993-08-02"
+        },
+        {
+          "check_id": "amh",
+          "value": "2.6 ng/mL",
+          "status": "ok",
+          "date": "2026-11-24",
+          "evidence": "AMH 2.6 ng/mL"
+        },
+        {
+          "check_id": "afc",
+          "value": "17",
+          "status": "ok",
+          "date": "2026-11-24",
+          "evidence": "Antral follicle count 17"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Assessment: Suitable ovarian reserve for donation (signed Dr. L. Watanabe, MD; visit date 2026-11-24).",
+        "Document marked as synthetic demo document with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-02/03-infectious-disease-panel.pdf",
+      "title": "Donor Infectious Disease Testing Report",
+      "doc_type": "infectious_disease",
+      "subject_name": "Marisol Vega",
+      "subject_dob": "1993-08-02",
+      "issuer": "Meridian Clinical Laboratories (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Marisol Vega, DOB 1993-08-02",
+          "status": "info",
+          "date": null,
+          "evidence": "Patient Marisol Vega, DOB 1993-08-02"
+        },
+        {
+          "check_id": "idt_hiv",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-08",
+          "evidence": "HIV-1/2 antibody + HIV-1 NAT Non-reactive"
+        },
+        {
+          "check_id": "idt_hbv",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-08",
+          "evidence": "HBsAg / anti-HBc / HBV NAT Non-reactive"
+        },
+        {
+          "check_id": "idt_hcv",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-08",
+          "evidence": "HCV antibody + HCV NAT Non-reactive"
+        },
+        {
+          "check_id": "idt_syphilis",
+          "value": "Non-reactive",
+          "status": "ok",
+          "date": "2026-12-08",
+          "evidence": "Syphilis Non-reactive"
+        },
+        {
+          "check_id": "idt_chlamydia",
+          "value": "Not detected",
+          "status": "ok",
+          "date": "2026-12-08",
+          "evidence": "Chlamydia trachomatis NAT Not detected"
+        },
+        {
+          "check_id": "idt_gonorrhea",
+          "value": "Not detected",
+          "status": "ok",
+          "date": "2026-12-08",
+          "evidence": "Neisseria gonorrhoeae NAT Not detected"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Report date 2026-12-10; specimen collected 2026-12-08.",
+        "Document marked as synthetic demo document with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-02/04-genetic-screening.pdf",
+      "title": "Expanded Carrier Screening and Karyotype",
+      "doc_type": "genetic",
+      "subject_name": "Marisol Vega",
+      "subject_dob": "1993-08-02",
+      "issuer": "Helix Carrier Diagnostics (fictional)",
+      "items": [
+        {
+          "check_id": "identity",
+          "value": "Marisol Vega, DOB 1993-08-02",
+          "status": "info",
+          "date": null,
+          "evidence": "Patient Marisol Vega, DOB 1993-08-02"
+        },
+        {
+          "check_id": "carrier_screen",
+          "value": "CARRIER: CFTR c.1521_1523delCTT (F508del), pathogenic; Cystic fibrosis, autosomal recessive",
+          "status": "abnormal",
+          "date": "2026-11-23",
+          "evidence": "Result CARRIER: CFTR c.1521_1523delCTT (F508del), pathogenic"
+        },
+        {
+          "check_id": "karyotype",
+          "value": "46,XX, normal female",
+          "status": "ok",
+          "date": "2026-11-23",
+          "evidence": "Karyotype 46,XX, normal female"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Donor is a pathogenic CFTR F508del carrier (cystic fibrosis, autosomal recessive); report recommends: \"Reproductive partner / sperm source should be screened for CFTR before use\". Confirm sperm-source CFTR screening is on file before proceeding.",
+        "This document does not state whether partner/sperm-source carrier screening is on file.",
+        "Reviewed by certified genetic counselor J. Park, CGC.",
+        "Document is marked as a synthetic demo document with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-02/05-intended-parent-summary.pdf",
+      "title": "Intended Parent Intake Summary",
+      "doc_type": "intended_parent_intake",
+      "subject_name": null,
+      "subject_dob": null,
+      "issuer": "Harbor Fertility Center (fictional)",
+      "items": [
+        {
+          "check_id": "partner_carrier_screen",
+          "value": "Not on file",
+          "status": "missing",
+          "date": null,
+          "evidence": "Intended father carrier screening Not on file"
+        },
+        {
+          "check_id": "psych_eval",
+          "value": "Scheduled for 2026-12-16",
+          "status": "pending",
+          "date": "2026-12-16",
+          "evidence": "Donor psychological evaluation Scheduled for 2026-12-16"
+        }
+      ],
+      "fee_lines": [],
+      "quoted_total_usd": null,
+      "notes": [
+        "Sperm source is the intended father (fresh sample); his carrier screening is not on file.",
+        "Intended parents' psychological counseling completed 2026-11-30 (not the donor's evaluation).",
+        "The donor is not named in this document.",
+        "Document is marked as a synthetic demo with fictional people and organizations."
+      ]
+    },
+    {
+      "file": "docs/case-02/06-legal-and-fees.pdf",
+      "title": "Donor Agreement Status and Fee Schedule",
+      "doc_type": "legal_fees",
+      "subject_name": null,
+      "subject_dob": null,
+      "issuer": "Bloom Donor Partners (fictional)",
+      "items": [
+        {
+          "check_id": "agreement_donor_signed",
+          "value": "Draft sent 2026-12-01; not yet signed",
+          "status": "pending",
+          "date": "2026-12-01",
+          "evidence": "Donor agreement Draft sent 2026-12-01; not yet signed"
+        },
+        {
+          "check_id": "agreement_parents_signed",
+          "value": "Draft sent 2026-12-01; not yet signed",
+          "status": "pending",
+          "date": "2026-12-01",
+          "evidence": "Donor agreement Draft sent 2026-12-01; not yet signed"
+        },
+        {
+          "check_id": "insurance",
+          "value": "Donor complication insurance USD 450 (fee listed; no policy confirmation)",
+          "status": "info",
+          "date": null,
+          "evidence": "Donor complication insurance USD 450"
+        },
+        {
+          "check_id": "legal_counsel",
+          "value": "Legal fees (both parties) USD 3,000 (fee listed; no counsel confirmation)",
+          "status": "info",
+          "date": null,
+          "evidence": "Legal fees (both parties) USD 3,000"
+        }
+      ],
+      "fee_lines": [
+        {
+          "label": "Donor compensation (repeat donor)",
+          "amount_usd": 12000.0,
+          "evidence": "Donor compensation USD 12,000 (repeat donor)"
+        },
+        {
+          "label": "Agency matching fee",
+          "amount_usd": 9500.0,
+          "evidence": "Agency matching fee USD 9,500"
+        },
+        {
+          "label": "Donor complication insurance",
+          "amount_usd": 450.0,
+          "evidence": "Donor complication insurance USD 450"
+        },
+        {
+          "label": "Legal fees (both parties)",
+          "amount_usd": 3000.0,
+          "evidence": "Legal fees (both parties) USD 3,000"
+        },
+        {
+          "label": "Travel and lodging (out-of-state donor), estimated",
+          "amount_usd": 2800.0,
+          "evidence": "Travel and lodging (out-of-state donor) USD 2,800 estimated"
+        }
+      ],
+      "quoted_total_usd": 27750.0,
+      "notes": [
+        "Donor agreement draft sent 2026-12-01 but not yet signed by any party.",
+        "Fee lines sum to USD 27,750, matching the quote signed by intended parents on 2026-11-20.",
+        "Travel and lodging (USD 2,800) is an estimate; the actual amount may differ from the signed quote.",
+        "Donor name and DOB are not stated in this document.",
+        "Document is marked synthetic demo / fictional."
+      ]
+    }
+  ]
+}
