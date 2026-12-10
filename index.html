@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zygos — AI for IVF gamete compatibility</title>
-<meta name="description" content="Zygos uses AI to score sperm–oocyte compatibility, raising two-cell compatibility by 25%. A project by Millena Xavier.">
+<title>Zygos — AI for donor-egg IVF</title>
+<meta name="description" content="Zygos builds AI for donor-egg IVF: Zygos Match gets a chosen donor to retrieval without expired tests or unquoted fees; Zygos Lab researches gamete selection. Founded by Millena Xavier.">
 <meta name="theme-color" content="#0a0506">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='9' fill='none' stroke='%23ff2a3d' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='16' r='9' fill='none' stroke='%23ff6b5a' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,6 +231,37 @@ footer .logo svg{width:22px;height:22px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+.srcnote{margin:34px 0 0;font-size:12.5px;color:var(--dim);max-width:90ch}
+.srcnote a{color:var(--muted)}
+.preview{display:block;text-decoration:none;border:1px solid var(--line);border-radius:24px;padding:26px;background:radial-gradient(ellipse at 100% 0%,rgba(227,20,44,.16),transparent 60%),#120809;box-shadow:0 30px 80px -40px var(--glow);transition:transform .35s,border-color .35s}
+.preview:hover{transform:translateY(-4px);border-color:rgba(255,90,100,.4)}
+.pv-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pv-st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;color:#ff4d5e;border:1px solid rgba(255,77,94,.5);background:rgba(255,77,94,.08)}
+.pv-id{font-family:var(--serif);font-size:22px;font-weight:300}
+.preview ul{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.preview li{background:#140a0b;padding:12px 14px;font-size:14px;color:var(--ink);display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}
+.preview li span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:3px 6px;border-radius:6px}
+.preview li.b span{background:rgba(255,77,94,.75);color:#fff}
+.preview li.w span{background:rgba(255,184,107,.12);color:#ffb86b}
+.preview li.t span{background:rgba(156,182,255,.12);color:#9cb6ff}
+.pv-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.pv-foot b{color:var(--coral);font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:80px}
+.metrics div{background:var(--bg2);padding:24px 22px;color:var(--muted);font-size:14px}
+.metrics b{display:block;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--ink);margin-bottom:4px}
+@media(max-width:900px){.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.preview li{grid-template-columns:1fr}.preview li span{justify-self:start}.preview{padding:18px}}
+.lab-grid{grid-template-columns:1fr 1.05fr}
+@media(max-width:960px){.lab-grid{grid-template-columns:1fr}.lab-grid .scope{order:2;max-width:380px}}
+.labstats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.labstats div{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(255,40,60,.03)}
+.labstats b{display:block;font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;margin-bottom:8px;background:linear-gradient(180deg,#fff,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.labstats span{font-size:13.5px;color:var(--muted)}
+@media(max-width:520px){.labstats{grid-template-columns:1fr}}
+.honest{margin-top:16px;border-left:2px solid var(--scarlet);padding:4px 0 4px 18px}
+.honest h3{font-size:16px;margin-bottom:6px}
+.honest p{margin:0;color:var(--muted);font-weight:300;font-size:15.5px}
 </style>
 </head>
 <body>
@@ -243,11 +274,11 @@ footer .logo svg{width:22px;height:22px}
     </a>
     <div class="navlinks">
       <a href="#problem">Problem</a>
-      <a href="#how">Method</a>
-      <a href="#result">Result</a>
+      <a href="#match">Match</a>
+      <a href="#lab">Lab</a>
       <a href="#founder">Founder</a>
-      <a href="https://zygos-prototype.vercel.app" class="btn btn-ghost">Try the prototype</a>
-      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="match/" class="btn btn-ghost">Try Zygos Match</a>
+      <a href="#contact" class="btn btn-primary">Run a pilot</a>
     </div>
   </div>
 </nav>
@@ -255,18 +286,17 @@ footer .logo svg{width:22px;height:22px}
 <header class="hero" id="top">
   <canvas id="cells" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow reveal">AI · In Vitro Fertilization</div>
-    <h1 class="reveal d1">Two cells. <em>Better matched.</em></h1>
-    <p class="lede reveal d2">Zygos uses machine learning to score sperm–oocyte compatibility before fertilization — and <strong>raised two-cell compatibility by 25%</strong>.</p>
+    <div class="eyebrow reveal">AI for donor-egg IVF</div>
+    <h1 class="reveal d1">Two cells. One family. <em>No surprises.</em></h1>
+    <p class="lede reveal d2">Zygos builds AI for the hardest stretch of donor-egg IVF. <strong>Zygos Match</strong> gets a chosen donor to retrieval without expired tests, missing screens or fees nobody quoted. <strong>Zygos Lab</strong> researches which gametes are most likely to become a healthy embryo.</p>
     <div class="cta-row reveal d3">
-      <a href="#contact" class="btn btn-primary">Get in touch <span class="arr">→</span></a>
-      <a href="https://zygos-prototype.vercel.app" class="btn btn-ghost">Try the prototype <span class="arr">→</span></a>
-      <a href="#how" class="btn btn-ghost">See how it works</a>
+      <a href="match/" class="btn btn-primary">Try Zygos Match <span class="arr">→</span></a>
+      <a href="#lab" class="btn btn-ghost">See the Lab research</a>
     </div>
     <div class="hero-meta reveal d4">
-      <div><b>+25%</b>gamete compatibility</div>
-      <div><b>2</b>cells, one score</div>
-      <div><b>AI</b>assisted selection</div>
+      <div><b>20,024</b>US donor-egg recipient cycles, 2023</div>
+      <div><b>2.5%</b>of applicants accepted at one US egg bank</div>
+      <div><b>30 days</b>FDA window for a donor's test draw</div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -278,48 +308,75 @@ footer .logo svg{width:22px;height:22px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-num">01 — The problem</div>
-      <h2>IVF is hope, <em>measured in cycles.</em></h2>
-      <p>Every cycle asks a lot of the people going through it. Much of what decides the outcome happens at the smallest scale — whether two specific cells are a good match.</p>
+      <h2>The family chose a donor. <em>Then the waiting starts.</em></h2>
+      <p>Between "we chose her" and the day her eggs are retrieved sit four parties, a dozen documents, federal test windows and a bill that grows. Today a coordinator holds it together with email, PDFs and memory.</p>
     </div>
     <div class="grid3">
       <article class="card reveal d1">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18" fill="rgba(255,107,90,.25)"/></svg></div>
-        <div class="big">&lt; 1 in 2</div>
-        <h3>Uncertain odds</h3>
-        <p>Fewer than half of IVF cycles result in a live birth, and many patients need several attempts.</p>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+        <div class="big">12+</div>
+        <h3>Documents, four senders</h3>
+        <p>Agency, lab, genetic lab, psychologist, lawyers. Each one can be missing, outdated or about the wrong person, and nobody sees it until the cycle slips.</p>
       </article>
       <article class="card reveal d2">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></svg></div>
-        <div class="big">Costly</div>
-        <h3>High cost</h3>
-        <p>A single cycle often costs thousands of dollars, and each repeat compounds the financial burden.</p>
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="big">30<small>days</small></div>
+        <h3>Tests that expire</h3>
+        <p>The FDA lets an oocyte donor's infectious-disease specimen be drawn up to 30 days before retrieval. Move the retrieval date and a clean panel becomes an invalid one.</p>
       </article>
       <article class="card reveal d3">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
-        <div class="big">Months</div>
-        <h3>Emotional toll</h3>
-        <p>Waiting, retrieval, transfer, waiting again. Every failed cycle carries a weight that numbers don't capture.</p>
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></svg></div>
+        <div class="big">$23,950<small>+</small></div>
+        <h3>Before the clinic bill</h3>
+        <p>One agency's published price list for a donor match, excluding all medical costs. Families compare quotes line by line, and new lines appear after the choice is made.</p>
       </article>
     </div>
+    <p class="srcnote reveal">Sources: <a href="https://www.law.cornell.edu/cfr/text/21/1271.80" target="_blank" rel="noopener">21 CFR 1271.80(b)</a> · <a href="https://conceiveabilities.com/parents/egg-donor-cost" target="_blank" rel="noopener">ConceiveAbilities price page</a>, accessed Dec 2026 · <a href="https://sartcorsonline.com/Csr/Public?ClinicPKID=0&amp;newReport=True&amp;reportingYear=2023" target="_blank" rel="noopener">SART national summary 2023</a> (709 fresh-egg + 2,564 frozen-egg + 16,751 thawed-embryo recipient cycles) · <a href="https://www.manchester.ac.uk/about/news/less-than-3-us-women-in-100-accepted-to-be-egg-donors/" target="_blank" rel="noopener">University of Manchester on Cryos applicants</a> (2,443 applicants).</p>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<section id="how" class="how">
+<section id="match" class="how">
   <div class="wrap how-grid">
     <div>
-      <div class="sec-head reveal" style="margin-bottom:46px">
-        <div class="sec-num">02 — How it works</div>
-        <h2>An AI that reads <em>compatibility.</em></h2>
-        <p>Instead of judging each gamete on its own, Zygos looks at the pair. The model scores how well a given sperm and oocyte are likely to work together, so embryologists can choose the strongest match.</p>
+      <div class="sec-head reveal" style="margin-bottom:40px">
+        <div class="sec-num">02 — Zygos Match</div>
+        <h2>Every donor file, <em>read and checked.</em></h2>
+        <p>Match is software for the clinic's donor coordinator. Drop in the donor's packet; it tells you what blocks the cycle, who owns each fix, and what the family will really pay.</p>
       </div>
       <ol class="steps">
-        <li class="reveal d1"><h3>Image both gametes</h3><p>Microscopy data for the oocyte and candidate sperm cells is captured during the standard lab workflow.</p></li>
-        <li class="reveal d2"><h3>Score every pair</h3><p>The model evaluates each sperm–oocyte combination and assigns a compatibility score to the pair, not just the individual cell.</p></li>
-        <li class="reveal d3"><h3>Select the best match</h3><p>Ranked pairings support the embryologist's decision — the human stays in control, with better information.</p></li>
+        <li class="reveal d1"><h3>Claude reads every page</h3><p>Lab reports, carrier screens, psych evaluations, contracts and invoices become structured facts, each with the verbatim line it came from.</p></li>
+        <li class="reveal d2"><h3>Rules decide, with sources</h3><p>FDA 21 CFR 1271 test panels and windows, ASRM donor guidance, carrier matching and your clinic's own policy. Every flag links to the rule that raised it.</p></li>
+        <li class="reveal d3"><h3>People act and approve</h3><p>Actions are grouped by owner, ready to send. The physician still makes the eligibility call; Match makes sure nothing reaches them half done.</p></li>
       </ol>
+      <div class="cta-row reveal d3" style="margin-top:38px"><a href="match/" class="btn btn-primary">Open the live demo <span class="arr">→</span></a></div>
     </div>
+    <a class="preview reveal d2" href="match/#case-03" aria-label="Open the demo case for donor ZG-2103">
+      <div class="pv-top"><span class="pv-st">Blocked</span><span class="pv-id">Donor ZG-2103 → Family L.</span></div>
+      <ul>
+        <li class="b"><span>Blocker</span>Lab report DOB 2000-02-16 does not match the donor (2000-06-21)</li>
+        <li class="b"><span>Blocker</span>Chlamydia and gonorrhea missing from the panel</li>
+        <li class="w"><span>Review</span>Panel drawn 61 days before retrieval; the limit is 30</li>
+        <li class="w"><span>Review</span>USD 13,500 invoiced that the family never signed for</li>
+        <li class="t"><span>Waiting</span>Karyotype pending, expected Dec 18</li>
+      </ul>
+      <div class="pv-foot">18 documents · 55 checks · 3 synthetic cases <b>Open →</b></div>
+    </a>
+  </div>
+  <div class="wrap">
+    <div class="metrics reveal">
+      <div><b>Days</b>from match to clinical clearance</div>
+      <div><b>Hours</b>of coordinator time per donor case</div>
+      <div><b>Cases</b>sent back to the search after a late finding</div>
+      <div><b>Dollars</b>billed outside the signed quote</div>
+    </div>
+    <p class="srcnote reveal">What a pilot measures, before and after Match, on the clinic's own cases. We publish no improvement number until a clinic has measured one.</p>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap how-grid lab-grid">
     <div class="scope reveal d2" aria-hidden="true">
       <svg viewBox="0 0 400 400">
         <defs>
@@ -343,56 +400,61 @@ footer .logo svg{width:22px;height:22px}
         <path d="M316 154 L280 178" stroke="#fff" stroke-dasharray="3 4" stroke-opacity=".8"/>
         <circle cx="322" cy="150" r="16" fill="none" stroke="#fff" stroke-opacity=".9"/>
       </svg>
-      <div class="scope-label" style="top:22%;right:-2%">pair score <b>0.91</b></div>
-      <div class="scope-label" style="bottom:20%;left:-4%">pair score <b style="color:#b9a2a3">0.48</b></div>
+      <div class="scope-label" style="top:22%;right:-2%">sperm · <b>morphology</b></div>
+      <div class="scope-label" style="bottom:20%;left:-4%">embryo · <b>Gardner grade</b></div>
     </div>
-  </div>
-</section>
-
-<section id="result" class="stat">
-  <div class="wrap">
-    <div class="sec-num reveal" style="justify-content:center">03 — The result</div>
-    <div class="stat-num reveal d1" aria-label="plus 25 percent"><span class="plus">+</span><span id="count">25</span><span class="pct">%</span></div>
-    <h2 class="reveal d2">higher compatibility <em>between two cells.</em></h2>
-    <p class="sub reveal d3">By scoring the pair rather than the individual gamete, the Zygos model increased sperm–oocyte compatibility by 25% compared with selection without it.</p>
-    <div class="bars reveal d3" id="bars">
-      <div class="bar-row"><span class="lbl">Without Zygos</span><div class="track"><div class="fill base" data-w="64"></div></div><span class="val">baseline</span></div>
-      <div class="bar-row"><span class="lbl">With Zygos</span><div class="track"><div class="fill ai" data-w="80"></div></div><span class="val">+25%</span></div>
-      <div class="note">Relative compatibility · bar lengths illustrate the 25% relative increase</div>
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:34px">
+        <div class="sec-num">03 — Zygos Lab</div>
+        <h2>Which two cells <em>should meet?</em></h2>
+        <p>Lab is our research track on gamete selection. The working prototype scores sperm and embryo images with models trained only on public, openly licensed data, and ranks every pair. It is reproducible with one command.</p>
+      </div>
+      <div class="labstats reveal d1">
+        <div><b>0.885</b><span>macro-F1, sperm head morphology (4 classes, HuSHeM, 44 held-out images)</span></div>
+        <div><b>0.854</b><span>AUC, embryo quality ranking (Gardner ≥3BB, 279 held-out images, patient-disjoint)</span></div>
+      </div>
+      <div class="honest reveal d2">
+        <h3>What no one has yet</h3>
+        <p>No public dataset links a specific sperm, a specific oocyte and what happened when they met, and we found no published model that predicts that outcome. Today's pair ranking combines two single-cell models; it does not learn compatibility. Real compatibility needs consented, linked outcome data from clinics.</p>
+      </div>
+      <div class="cta-row reveal d3" style="margin-top:30px">
+        <a href="https://zygos-prototype.vercel.app" class="btn btn-ghost">Try the Lab prototype <span class="arr">→</span></a>
+        <a href="https://github.com/lucasbabur/zygos-prototype" class="btn btn-ghost">Methods and code</a>
+      </div>
     </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<section id="pipeline">
+<section id="flywheel">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num">04 — The pipeline</div>
-      <h2>From sample <em>to selection.</em></h2>
-      <p>Zygos fits inside the lab's existing routine. It adds a decision layer; it doesn't replace the embryologist.</p>
+      <div class="sec-num">04 — Why both</div>
+      <h2>Operations today, <em>science on top.</em></h2>
+      <p>Match earns its place in clinics now by saving coordinator time. The same files, with consent and de-identification, become the linked donor, gamete and outcome records that Lab needs to learn real compatibility.</p>
     </div>
     <div class="pipe">
       <span class="pulse-dot" aria-hidden="true"></span>
       <div class="node reveal d1">
-        <div class="dot"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
-        <div><div class="tag">STEP 01</div><h3>Collect</h3><p>Oocytes retrieved, sperm sample prepared.</p></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></div>
+        <div><div class="tag">MATCH</div><h3>Donor file</h3><p>Every document read, checked, cleared by people.</p></div>
       </div>
       <div class="node reveal d1">
-        <div class="dot"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/><circle cx="11" cy="11" r="2"/></svg></div>
-        <div><div class="tag">STEP 02</div><h3>Image</h3><p>Both gametes captured under the microscope.</p></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div><div class="tag">CLINIC</div><h3>Cycle</h3><p>Retrieval on time, with a complete, clean record.</p></div>
       </div>
       <div class="node hot reveal d2">
         <div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div>
-        <div><div class="tag">STEP 03</div><h3>Score pairs</h3><p>AI rates the compatibility of every combination.</p></div>
+        <div><div class="tag">CONSENT</div><h3>Linked data</h3><p>Donor, gametes and outcomes, de-identified, with consent.</p></div>
       </div>
       <div class="node reveal d3">
         <div class="dot"><svg viewBox="0 0 24 24"><path d="M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z"/></svg></div>
-        <div><div class="tag">STEP 04</div><h3>Rank</h3><p>Pairs ordered by predicted compatibility.</p></div>
+        <div><div class="tag">LAB</div><h3>Learn</h3><p>Models trained on real pair outcomes, validated per clinic.</p></div>
       </div>
       <div class="node reveal d4">
         <div class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></div>
-        <div><div class="tag">STEP 05</div><h3>Fertilize</h3><p>The embryologist proceeds with the best match.</p></div>
+        <div><div class="tag">BACK</div><h3>Better selection</h3><p>Decision support returns to the embryologist's bench.</p></div>
       </div>
     </div>
   </div>
@@ -404,26 +466,26 @@ footer .logo svg{width:22px;height:22px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-num">05 — Who it's for</div>
-      <h2>Built for the <em>whole lab bench.</em></h2>
+      <h2>Built for the people <em>holding the file.</em></h2>
     </div>
     <div class="aud reveal d1">
       <div>
-        <div class="k">Clinics</div>
-        <h3>Fertility clinics</h3>
-        <p>A decision-support layer that slots into existing IVF protocols.</p>
-        <ul><li>Better-informed gamete pairing</li><li>Fits the current lab workflow</li><li>Open to pilot programs</li></ul>
+        <div class="k">Buyer</div>
+        <h3>Clinic donor coordinators</h3>
+        <p>The person between agency, lab, physician and family.</p>
+        <ul><li>One readiness view per donor</li><li>Test windows recomputed when dates move</li><li>Actions grouped by owner, ready to send</li></ul>
       </div>
       <div>
-        <div class="k">Specialists</div>
-        <h3>Embryologists</h3>
-        <p>A second set of eyes that looks at the pair, not just the cell.</p>
-        <ul><li>Ranked pair compatibility scores</li><li>Human judgment stays in charge</li><li>Less guesswork at the bench</li></ul>
+        <div class="k">Partner</div>
+        <h3>Agencies and egg banks</h3>
+        <p>Fewer files bounced back, fewer matches lost late.</p>
+        <ul><li>Catch gaps before the clinic does</li><li>Quotes that match the invoice</li><li>Faster path from match to cycle</li></ul>
       </div>
       <div>
-        <div class="k">People</div>
-        <h3>Patients</h3>
-        <p>For people hoping each cycle counts for more.</p>
-        <ul><li>More informed selection</li><li>Aimed at fewer repeated cycles</li><li>Care that uses every tool available</li></ul>
+        <div class="k">Beneficiary</div>
+        <h3>Intended parents</h3>
+        <p>People who already chose, and now wait.</p>
+        <ul><li>Fewer restarts after a late finding</li><li>No fee they never agreed to</li><li>A clearer date for the cycle</li></ul>
       </div>
     </div>
   </div>
@@ -436,7 +498,7 @@ footer .logo svg{width:22px;height:22px}
       <div>
         <div class="role">Founder</div>
         <h3>Millena Xavier</h3>
-        <p>Millena founded Zygos to bring AI to one of the most delicate moments in medicine — the meeting of two cells — and to give clinics and families a better-informed start.</p>
+        <p>Millena founded Zygos to make donor-egg IVF faster and more honest for the families going through it, starting with the coordination work that decides whether a cycle starts on time, and building toward AI that helps choose the cells that meet.</p>
       </div>
     </div>
   </div>
@@ -444,11 +506,11 @@ footer .logo svg{width:22px;height:22px}
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="sec-num reveal" style="justify-content:center">06 — Contact</div>
-    <h2 class="reveal d1">Let's make every <em>match count.</em></h2>
-    <p class="reveal d2">Partnerships &amp; clinic pilots — reach out to Millena.</p>
-    <div class="chips reveal d3"><span class="chip">Clinic pilots</span><span class="chip">Research partnerships</span><span class="chip">Investors</span></div>
-    <div class="reveal d4"><a href="#contact" class="btn btn-primary">Get in touch <span class="arr">→</span></a></div>
+    <div class="sec-num reveal" style="justify-content:center">06 — Pilot</div>
+    <h2 class="reveal d1">Give us ten <em>closed donor files.</em></h2>
+    <p class="reveal d2">We run them through Match, measure what it would have caught and when, and hand the clinic the numbers. Partnerships, clinic pilots and research collaborations: reach out to Millena.</p>
+    <div class="chips reveal d3"><span class="chip">Clinic pilots</span><span class="chip">Agencies &amp; egg banks</span><span class="chip">Research data partners</span><span class="chip">Investors</span></div>
+    <div class="cta-row reveal d4" style="justify-content:center"><a href="match/" class="btn btn-primary">See the demo first <span class="arr">→</span></a></div>
   </div>
 </section>
 
@@ -460,7 +522,7 @@ footer .logo svg{width:22px;height:22px}
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="9" fill="none" stroke="#ff2a3d" stroke-width="1.6"/><circle cx="20" cy="16" r="9" fill="none" stroke="#ff6b5a" stroke-width="1.6"/></svg>
       Zygos
     </a>
-    <span>AI for IVF gamete compatibility · Founded by Millena Xavier</span>
+    <span>AI for donor-egg IVF · Founded by Millena Xavier · Prototypes, not medical devices</span>
   </div>
 </footer>
 
@@ -478,24 +540,6 @@ footer .logo svg{width:22px;height:22px}
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // stat counter + bars
-  const count = document.getElementById('count');
-  const fills = document.querySelectorAll('.fill');
-  const runStat = () => {
-    fills.forEach(f => f.style.width = f.dataset.w + '%');
-    if (reduce) return;
-    const t0 = performance.now(), dur = 1800;
-    const tick = t => {
-      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      count.textContent = Math.round(25 * e);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  new IntersectionObserver((es, o) => es.forEach(e => {
-    if (e.isIntersecting) { runStat(); o.disconnect(); }
-  }), {threshold:.35}).observe(document.getElementById('result'));
 
   // hero canvas: two cells drifting together and fusing, with microscopy particles
   const cv = document.getElementById('cells'), ctx = cv.getContext('2d');
@@ -601,13 +645,13 @@ footer .logo svg{width:22px;height:22px}
 
     // HUD: score readout
     if (!mobile) {
-      const score = (0.48 + close * 0.45).toFixed(2);
+      const done = Math.round(12 + close * 6);
       ctx.font = '500 11px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(255,107,90,.85)';
       const hx = cx + R * 1.5, hy = cy - R * 1.25;
       ctx.strokeStyle = 'rgba(255,107,90,.35)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(hx - 6, hy + 6); ctx.lineTo(hx + 110, hy + 6); ctx.stroke();
-      ctx.fillText('PAIR COMPATIBILITY  ' + score, hx, hy);
+      ctx.fillText('DONOR FILE  ' + done + '/18 CLEAR', hx, hy);
     }
     if (!reduce) requestAnimationFrame(draw);
   };
