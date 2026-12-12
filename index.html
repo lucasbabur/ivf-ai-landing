@@ -15,6 +15,7 @@
 <body>
 
 <header class="hero" id="top">
+  <img class="hero-img" src="assets/hero.webp" alt="" width="2048" height="1152" fetchpriority="high">
   <nav class="nav" aria-label="Main">
     <a href="#top" class="logo" aria-label="Zygos home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
@@ -35,36 +36,6 @@
     <div class="actions">
       <a href="match/" class="pill pill-white">Open the live demo</a>
       <a href="#lab" class="pill pill-outline">See the Lab research</a>
-    </div>
-  </div>
-
-  <div class="vignette" aria-label="Example: three documents from one donor file and what Zygos found">
-    <div class="slip s1">
-      <span class="slip-k">Donor profile</span>
-      <span class="slip-v">Born Jun 21, 2000</span>
-      <span class="slip-src">Bloom Donor Partners</span>
-    </div>
-    <div class="slip s2">
-      <span class="slip-k">Infectious disease report</span>
-      <span class="slip-v">Born Feb 16, 2000</span>
-      <span class="slip-src">Meridian Clinical Labs · drawn Dec 4</span>
-    </div>
-    <div class="slip s3">
-      <span class="slip-k">Invoice</span>
-      <span class="slip-v">USD 36,450</span>
-      <span class="slip-src">Bloom Donor Partners · quote was 22,950</span>
-    </div>
-    <svg class="route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M165 0 C165 70, 500 40, 500 120"/><path d="M500 0 L500 120"/><path d="M835 0 C835 70, 500 40, 500 120"/>
-    </svg>
-    <div class="result">
-      <div class="result-h"><span class="state blocked">Blocked</span><span>Donor ZG-2103 → Family L.</span></div>
-      <ul>
-        <li><i class="d block"></i>Lab report birth date does not match the donor</li>
-        <li><i class="d block"></i>Chlamydia and gonorrhea missing from the panel</li>
-        <li><i class="d warn"></i>Panel drawn 61 days before retrieval; the limit is 30</li>
-        <li><i class="d warn"></i>USD 13,500 invoiced that the family never signed for</li>
-      </ul>
     </div>
   </div>
 
@@ -103,6 +74,36 @@
         <h2>Every donor file, read and checked.</h2>
       </div>
       <p class="intro">Software for the clinic's donor coordinator. Drop in the donor's packet; it tells you what blocks the cycle, who owns each fix, and what the family will really pay.</p>
+    </div>
+
+    <div class="vignette" aria-label="Example: three documents from one donor file and what Zygos found">
+      <div class="slip s1">
+        <span class="slip-k">Donor profile</span>
+        <span class="slip-v">Born Jun 21, 2000</span>
+        <span class="slip-src">Bloom Donor Partners</span>
+      </div>
+      <div class="slip s2">
+        <span class="slip-k">Infectious disease report</span>
+        <span class="slip-v">Born Feb 16, 2000</span>
+        <span class="slip-src">Meridian Clinical Labs · drawn Dec 4</span>
+      </div>
+      <div class="slip s3">
+        <span class="slip-k">Invoice</span>
+        <span class="slip-v">USD 36,450</span>
+        <span class="slip-src">Bloom Donor Partners · quote was 22,950</span>
+      </div>
+      <svg class="route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M165 0 C165 70, 500 40, 500 120"/><path d="M500 0 L500 120"/><path d="M835 0 C835 70, 500 40, 500 120"/>
+      </svg>
+      <div class="result">
+        <div class="result-h"><span class="state blocked">Blocked</span><span>Donor ZG-2103 → Family L.</span></div>
+        <ul>
+          <li><i class="d block"></i>Lab report birth date does not match the donor</li>
+          <li><i class="d block"></i>Chlamydia and gonorrhea missing from the panel</li>
+          <li><i class="d warn"></i>Panel drawn 61 days before retrieval; the limit is 30</li>
+          <li><i class="d warn"></i>USD 13,500 invoiced that the family never signed for</li>
+        </ul>
+      </div>
     </div>
 
     <div class="plates">
@@ -231,6 +232,7 @@
 </section>
 
 <section class="closing" id="contact">
+  <img class="closing-img" src="assets/closing.webp" alt="" width="2048" height="1152" loading="lazy">
   <div class="shell">
     <h2>Give us ten closed donor files.</h2>
     <p>We run them through Match, measure what it would have caught and when, and hand the clinic the numbers. Clinic pilots, agencies, research data partners and investors: reach out to Millena.</p>
@@ -250,7 +252,7 @@
   </div>
   <div class="shell footer-row">
     <span>AI for donor-egg IVF · Founded by Millena Xavier</span>
-    <span>Prototypes, not medical devices</span>
+    <span>Prototypes, not medical devices · Photographs are AI-generated illustrations</span>
   </div>
 </footer>
 
