@@ -5,484 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zygos — AI for donor-egg IVF</title>
 <meta name="description" content="Zygos builds AI for donor-egg IVF: Zygos Match gets a chosen donor to retrieval without expired tests or unquoted fees; Zygos Lab researches gamete selection. Founded by Millena Xavier.">
-<meta name="theme-color" content="#0a0506">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='9' fill='none' stroke='%23ff2a3d' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='16' r='9' fill='none' stroke='%23ff6b5a' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#072d35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23361700'/%3E%3Ccircle cx='13' cy='16' r='6.5' fill='none' stroke='%23fbfaf8' stroke-width='2'/%3E%3Ccircle cx='19' cy='16' r='6.5' fill='none' stroke='%23fbfaf8' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0a0506;
-  --bg2:#120809;
-  --panel:rgba(255,60,70,.04);
-  --line:rgba(255,90,100,.16);
-  --ink:#f6ecec;
-  --muted:#b9a2a3;
-  --dim:#9a8183;
-  --crimson:#9b0f1f;
-  --red:#e3142c;
-  --scarlet:#ff2a3d;
-  --coral:#ff6b5a;
-  --glow:rgba(255,32,56,.45);
-  --serif:'Fraunces',Georgia,serif;
-  --sans:'Inter Tight',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --max:1180px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img,svg,canvas{display:block;max-width:100%}
-a{color:inherit}
-::selection{background:var(--red);color:#fff}
-
-/* grain + vignette */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-@media(max-width:600px){.wrap{padding:0 18px}}
-
-/* nav */
-nav{position:sticky;top:0;margin-bottom:-69px;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-nav.scrolled{background:rgba(10,5,6,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px;letter-spacing:.02em}
-.logo svg{width:30px;height:30px}
-.navlinks{display:flex;gap:30px;align-items:center;font-size:14px;color:var(--muted)}
-.navlinks a{text-decoration:none;transition:color .2s}
-.navlinks a:hover{color:var(--ink)}
-@media(max-width:820px){.navlinks a:not(.btn){display:none}}
-@media(max-width:560px){.navlinks .btn-ghost{display:none}}
-
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.01em;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:0}
-.btn-primary{background:linear-gradient(135deg,var(--scarlet),var(--crimson));color:#fff;box-shadow:0 0 0 1px rgba(255,120,130,.35) inset,0 10px 40px -8px var(--glow)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,150,160,.5) inset,0 16px 50px -8px var(--glow)}
-.btn-ghost{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{border-color:rgba(255,90,100,.45);background:rgba(255,40,60,.06)}
-.btn .arr{transition:transform .25s}
-.btn:hover .arr{transform:translateX(3px)}
-
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
-#cells{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 80% 60% at 70% 50%,transparent 0%,rgba(10,5,6,.25) 55%,var(--bg) 100%),
-             linear-gradient(90deg,rgba(10,5,6,.92) 0%,rgba(10,5,6,.55) 42%,transparent 70%)}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--scarlet);box-shadow:0 0 12px var(--scarlet);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,7.2vw,96px);line-height:.98;letter-spacing:-.025em;margin:22px 0 26px;max-width:12ch}
-h1 em{font-style:italic;background:linear-gradient(100deg,var(--coral),var(--scarlet) 45%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:40ch;margin:0 0 38px;font-weight:300}
-.lede strong{color:var(--ink);font-weight:500}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.hero-meta{display:flex;gap:36px;margin-top:64px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em}
-.hero-meta b{display:block;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--ink);letter-spacing:0;margin-bottom:2px}
-.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:1px solid var(--line);border-radius:12px}
-.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--scarlet);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-@media(max-width:700px){
-  .hero{display:block;min-height:0;padding:330px 0 70px}
-  .hero::after{background:linear-gradient(180deg,transparent 0%,transparent 260px,rgba(10,5,6,.7) 360px,var(--bg) 100%)}
-  .hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:44px;font-size:11px}
-  .hero-meta b{font-size:24px}
-  .scroll-cue{display:none}
-  .scope-label{font-size:10px}
-  .scope-label[style*="left"]{left:2%!important}
-  .scope-label[style*="right"]{right:2%!important}
-}
-
-/* sections */
-section{position:relative;padding:130px 0}
-@media(max-width:700px){section{padding:90px 0}}
-.sec-head{max-width:720px;margin-bottom:64px}
-.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--scarlet);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:14px}
-.sec-num::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,var(--scarlet),transparent)}
-h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.02em;margin:0 0 20px}
-h2 em{font-style:italic;color:var(--coral)}
-.sec-head p{color:var(--muted);font-size:18px;font-weight:300;margin:0;max-width:56ch}
-h3{font-family:var(--sans);font-weight:500;font-size:19px;margin:0 0 10px;letter-spacing:-.005em}
-
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-
-/* problem */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr}}
-.card{position:relative;padding:34px 30px 32px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,40,60,.05),rgba(255,40,60,.01));overflow:hidden;transition:border-color .35s,transform .35s}
-.card:hover{border-color:rgba(255,90,100,.38);transform:translateY(-3px)}
-.card::before{content:"";position:absolute;top:-60px;right:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,40,60,.18),transparent 70%);pointer-events:none}
-.card p{color:var(--muted);margin:0;font-weight:300}
-.card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,40,60,.07);margin-bottom:26px}
-.card .icon svg{width:22px;height:22px;stroke:var(--coral);fill:none;stroke-width:1.5}
-.card .big{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;color:var(--ink);margin-bottom:14px;letter-spacing:-.02em}
-.card .big small{font-size:18px;color:var(--coral);font-family:var(--sans);margin-left:6px;letter-spacing:0}
-
-/* how */
-.how{background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
-.how-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
-@media(max-width:960px){.how-grid{grid-template-columns:1fr;gap:50px}}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{position:relative;padding:0 0 34px 62px;counter-increment:s}
-.steps li:last-child{padding-bottom:0}
-.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--coral);border:1px solid var(--line);background:var(--bg)}
-.steps li::after{content:"";position:absolute;left:20px;top:44px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--line),transparent)}
-.steps li:last-child::after{display:none}
-.steps p{margin:0;color:var(--muted);font-weight:300}
-
-.scope{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;border-radius:50%;border:1px solid var(--line);
-  background:radial-gradient(circle at 50% 50%,rgba(255,40,60,.10),rgba(10,5,6,0) 65%);box-shadow:0 0 120px -30px var(--glow),inset 0 0 80px rgba(0,0,0,.6)}
-.scope svg{width:100%;height:100%}
-.scope .ring{animation:spin 60s linear infinite;transform-origin:50% 50%}
-@keyframes spin{to{transform:rotate(360deg)}}
-.scope-label{position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);background:rgba(10,5,6,.8);border:1px solid var(--line);padding:6px 10px;border-radius:8px;white-space:nowrap}
-.scope-label b{color:var(--coral);font-weight:500}
-
-/* stat */
-.stat{text-align:center;overflow:hidden}
-.stat::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;max-width:160vw;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle,rgba(227,20,44,.22) 0%,rgba(155,15,31,.08) 40%,transparent 68%);pointer-events:none}
-.stat .wrap{position:relative}
-.stat-num{font-family:var(--serif);font-weight:300;font-size:clamp(120px,24vw,320px);line-height:.85;letter-spacing:-.05em;margin:20px 0 10px;
-  background:linear-gradient(180deg,#fff 0%,var(--coral) 35%,var(--scarlet) 65%,var(--crimson) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 60px rgba(255,32,56,.35))}
-.stat-num .plus{font-size:.45em;vertical-align:.95em;margin-right:.04em}
-.stat-num .pct{font-size:.5em;margin-left:.02em}
-.stat h2{max-width:20ch;margin:0 auto 18px}
-.stat p.sub{color:var(--muted);max-width:54ch;margin:0 auto;font-weight:300;font-size:18px}
-.bars{max-width:620px;margin:64px auto 0;display:grid;gap:18px;text-align:left}
-.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:18px;align-items:center;font-size:14px}
-.bar-row .lbl{color:var(--muted)}
-.bar-row .val{font-family:var(--mono);text-align:right;color:var(--ink)}
-.track{height:10px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid rgba(255,255,255,.04)}
-.fill{height:100%;width:0;border-radius:6px;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
-.fill.base{background:linear-gradient(90deg,#5a3a3c,#7d5a5c)}
-.fill.ai{background:linear-gradient(90deg,var(--crimson),var(--scarlet),var(--coral));box-shadow:0 0 20px var(--glow)}
-.bars .note{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.04em;text-align:center;margin-top:6px}
-@media(max-width:560px){.bar-row{grid-template-columns:1fr 60px;gap:8px 12px}.bar-row .lbl{grid-column:1/-1}}
-
-/* pipeline */
-.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
-.pipe::before{content:"";position:absolute;top:44px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--scarlet),var(--coral),var(--scarlet),transparent);opacity:.55}
-.pipe .node{position:relative;text-align:center;padding:0 12px}
-.pipe .dot{width:88px;height:88px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,107,90,.25),rgba(155,15,31,.15) 60%,var(--bg) 100%);border:1px solid rgba(255,90,100,.3);position:relative;z-index:1;box-shadow:0 0 40px -10px var(--glow)}
-.pipe .dot svg{width:34px;height:34px;stroke:var(--coral);fill:none;stroke-width:1.4}
-.pipe .node.hot .dot{background:radial-gradient(circle at 35% 30%,var(--coral),var(--red) 50%,var(--crimson) 100%);border-color:rgba(255,160,160,.5);box-shadow:0 0 60px -6px var(--glow)}
-.pipe .node.hot .dot svg{stroke:#fff}
-.pipe .tag{font-family:var(--mono);font-size:11px;color:var(--scarlet);letter-spacing:.12em;margin-bottom:8px}
-.pipe h3{font-size:17px}
-.pipe p{font-size:14px;color:var(--muted);margin:0;font-weight:300}
-.pulse-dot{position:absolute;top:40px;left:10%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px var(--scarlet);animation:travel 6s cubic-bezier(.45,0,.55,1) infinite;z-index:2}
-@keyframes travel{0%{left:10%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:90%;opacity:0}}
-@media(max-width:900px){
-  .pipe{grid-template-columns:1fr;gap:28px}
-  .pipe::before{top:10px;bottom:10px;left:44px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--scarlet),var(--coral),transparent)}
-  .pipe .node{display:grid;grid-template-columns:88px 1fr;gap:22px;text-align:left;align-items:center;padding:0}
-  .pipe .dot{margin:0}
-  .pulse-dot{display:none}
-}
-
-/* audience */
-.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-@media(max-width:900px){.aud{grid-template-columns:1fr}}
-.aud > div{background:var(--bg);padding:44px 36px 40px;position:relative;transition:background .35s}
-.aud > div:hover{background:#140a0b}
-.aud .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--scarlet);text-transform:uppercase}
-.aud h3{font-family:var(--serif);font-weight:300;font-size:32px;margin:14px 0 14px;letter-spacing:-.01em}
-.aud p{color:var(--muted);font-weight:300;margin:0 0 20px}
-.aud ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
-.aud li{display:flex;gap:12px;align-items:flex-start}
-.aud li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--scarlet);box-shadow:0 0 8px var(--scarlet)}
-
-/* founder */
-.founder{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:56px;border:1px solid var(--line);border-radius:28px;
-  background:radial-gradient(ellipse at 0% 0%,rgba(227,20,44,.14),transparent 60%),rgba(255,255,255,.015)}
-@media(max-width:760px){.founder{grid-template-columns:1fr;gap:30px;padding:34px 26px}}
-.mono-avatar{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;font-family:var(--serif);font-size:54px;font-weight:300;letter-spacing:-.02em;
-  background:radial-gradient(circle at 35% 30%,var(--coral),var(--red) 45%,var(--crimson) 80%);box-shadow:0 0 80px -10px var(--glow),inset 0 -10px 30px rgba(0,0,0,.35)}
-.mono-avatar::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(255,107,90,.35);animation:spin 40s linear infinite}
-.founder .role{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--coral);text-transform:uppercase}
-.founder h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,48px);margin:10px 0 14px;letter-spacing:-.02em}
-.founder p{color:var(--muted);font-weight:300;margin:0;max-width:58ch;font-size:17px}
-
-/* contact */
-.contact{text-align:center;overflow:hidden}
-.contact::before{content:"";position:absolute;left:50%;bottom:-420px;width:1100px;height:700px;max-width:200vw;transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(ellipse,rgba(227,20,44,.35),rgba(155,15,31,.12) 45%,transparent 70%);pointer-events:none}
-.contact .wrap{position:relative}
-.contact h2{max-width:16ch;margin:0 auto 22px;font-size:clamp(40px,6vw,80px)}
-.contact p{color:var(--muted);font-size:19px;font-weight:300;max-width:46ch;margin:0 auto 40px}
-.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
-.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02)}
-
-footer{border-top:1px solid var(--line);padding:34px 0;font-size:13px;color:var(--dim)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer .logo{font-size:18px;color:var(--muted)}
-footer .logo svg{width:22px;height:22px}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
-
-.srcnote{margin:34px 0 0;font-size:12.5px;color:var(--dim);max-width:90ch}
-.srcnote a{color:var(--muted)}
-.preview{display:block;text-decoration:none;border:1px solid var(--line);border-radius:24px;padding:26px;background:radial-gradient(ellipse at 100% 0%,rgba(227,20,44,.16),transparent 60%),#120809;box-shadow:0 30px 80px -40px var(--glow);transition:transform .35s,border-color .35s}
-.preview:hover{transform:translateY(-4px);border-color:rgba(255,90,100,.4)}
-.pv-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.pv-st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;color:#ff4d5e;border:1px solid rgba(255,77,94,.5);background:rgba(255,77,94,.08)}
-.pv-id{font-family:var(--serif);font-size:22px;font-weight:300}
-.preview ul{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.preview li{background:#140a0b;padding:12px 14px;font-size:14px;color:var(--ink);display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}
-.preview li span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:3px 6px;border-radius:6px}
-.preview li.b span{background:rgba(255,77,94,.75);color:#fff}
-.preview li.w span{background:rgba(255,184,107,.12);color:#ffb86b}
-.preview li.t span{background:rgba(156,182,255,.12);color:#9cb6ff}
-.pv-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.pv-foot b{color:var(--coral);font-weight:500}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:80px}
-.metrics div{background:var(--bg2);padding:24px 22px;color:var(--muted);font-size:14px}
-.metrics b{display:block;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--ink);margin-bottom:4px}
-@media(max-width:900px){.metrics{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.preview li{grid-template-columns:1fr}.preview li span{justify-self:start}.preview{padding:18px}}
-.lab-grid{grid-template-columns:1fr 1.05fr}
-@media(max-width:960px){.lab-grid{grid-template-columns:1fr}.lab-grid .scope{order:2;max-width:380px}}
-.labstats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.labstats div{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(255,40,60,.03)}
-.labstats b{display:block;font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;margin-bottom:8px;background:linear-gradient(180deg,#fff,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
-.labstats span{font-size:13.5px;color:var(--muted)}
-@media(max-width:520px){.labstats{grid-template-columns:1fr}}
-.honest{margin-top:16px;border-left:2px solid var(--scarlet);padding:4px 0 4px 18px}
-.honest h3{font-size:16px;margin-bottom:6px}
-.honest p{margin:0;color:var(--muted);font-weight:300;font-size:15.5px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<nav id="nav">
-  <div class="wrap">
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
     <a href="#top" class="logo" aria-label="Zygos home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="9" fill="none" stroke="#ff2a3d" stroke-width="1.6"/><circle cx="20" cy="16" r="9" fill="none" stroke="#ff6b5a" stroke-width="1.6"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
       Zygos
     </a>
-    <div class="navlinks">
+    <div class="nav-links">
       <a href="#problem">Problem</a>
       <a href="#match">Match</a>
       <a href="#lab">Lab</a>
       <a href="#founder">Founder</a>
-      <a href="match/" class="btn btn-ghost">Try Zygos Match</a>
-      <a href="#contact" class="btn btn-primary">Run a pilot</a>
     </div>
-  </div>
-</nav>
+    <a href="match/" class="pill pill-dark">Try the demo</a>
+  </nav>
 
-<header class="hero" id="top">
-  <canvas id="cells" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="eyebrow reveal">AI for donor-egg IVF</div>
-    <h1 class="reveal d1">Two cells. One family. <em>No surprises.</em></h1>
-    <p class="lede reveal d2">Zygos builds AI for the hardest stretch of donor-egg IVF. <strong>Zygos Match</strong> gets a chosen donor to retrieval without expired tests, missing screens or fees nobody quoted. <strong>Zygos Lab</strong> researches which gametes are most likely to become a healthy embryo.</p>
-    <div class="cta-row reveal d3">
-      <a href="match/" class="btn btn-primary">Try Zygos Match <span class="arr">→</span></a>
-      <a href="#lab" class="btn btn-ghost">See the Lab research</a>
-    </div>
-    <div class="hero-meta reveal d4">
-      <div><b>20,024</b>US donor-egg recipient cycles, 2023</div>
-      <div><b>2.5%</b>of applicants accepted at one US egg bank</div>
-      <div><b>30 days</b>FDA window for a donor's test draw</div>
+  <div class="hero-copy">
+    <h1>Donor-egg IVF, <br>without the surprises.</h1>
+    <p>Zygos reads every document in an egg donor's file, checks it against federal rules for the planned retrieval date, and tells the clinic what will stop the cycle before it does.</p>
+    <div class="actions">
+      <a href="match/" class="pill pill-white">Open the live demo</a>
+      <a href="#lab" class="pill pill-outline">See the Lab research</a>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
+
+  <div class="vignette" aria-label="Example: three documents from one donor file and what Zygos found">
+    <div class="slip s1">
+      <span class="slip-k">Donor profile</span>
+      <span class="slip-v">Born Jun 21, 2000</span>
+      <span class="slip-src">Bloom Donor Partners</span>
+    </div>
+    <div class="slip s2">
+      <span class="slip-k">Infectious disease report</span>
+      <span class="slip-v">Born Feb 16, 2000</span>
+      <span class="slip-src">Meridian Clinical Labs · drawn Dec 4</span>
+    </div>
+    <div class="slip s3">
+      <span class="slip-k">Invoice</span>
+      <span class="slip-v">USD 36,450</span>
+      <span class="slip-src">Bloom Donor Partners · quote was 22,950</span>
+    </div>
+    <svg class="route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M165 0 C165 70, 500 40, 500 120"/><path d="M500 0 L500 120"/><path d="M835 0 C835 70, 500 40, 500 120"/>
+    </svg>
+    <div class="result">
+      <div class="result-h"><span class="state blocked">Blocked</span><span>Donor ZG-2103 → Family L.</span></div>
+      <ul>
+        <li><i class="d block"></i>Lab report birth date does not match the donor</li>
+        <li><i class="d block"></i>Chlamydia and gonorrhea missing from the panel</li>
+        <li><i class="d warn"></i>Panel drawn 61 days before retrieval; the limit is 30</li>
+        <li><i class="d warn"></i>USD 13,500 invoiced that the family never signed for</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div><b>20,024</b><span>US donor-egg recipient cycles in 2023</span></div>
+    <div><b>2.5%</b><span>of applicants accepted at one US egg bank</span></div>
+    <div><b>30 days</b><span>FDA window for a donor's test draw</span></div>
+  </div>
 </header>
 
 <main>
 
-<section id="problem">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-num">01 — The problem</div>
-      <h2>The family chose a donor. <em>Then the waiting starts.</em></h2>
-      <p>Between "we chose her" and the day her eggs are retrieved sit four parties, a dozen documents, federal test windows and a bill that grows. Today a coordinator holds it together with email, PDFs and memory.</p>
-    </div>
-    <div class="grid3">
-      <article class="card reveal d1">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
-        <div class="big">12+</div>
-        <h3>Documents, four senders</h3>
-        <p>Agency, lab, genetic lab, psychologist, lawyers. Each one can be missing, outdated or about the wrong person, and nobody sees it until the cycle slips.</p>
-      </article>
-      <article class="card reveal d2">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div class="big">30<small>days</small></div>
-        <h3>Tests that expire</h3>
-        <p>The FDA lets an oocyte donor's infectious-disease specimen be drawn up to 30 days before retrieval. Move the retrieval date and a clean panel becomes an invalid one.</p>
-      </article>
-      <article class="card reveal d3">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></svg></div>
-        <div class="big">$23,950<small>+</small></div>
-        <h3>Before the clinic bill</h3>
-        <p>One agency's published price list for a donor match, excluding all medical costs. Families compare quotes line by line, and new lines appear after the choice is made.</p>
-      </article>
-    </div>
-    <p class="srcnote reveal">Sources: <a href="https://www.law.cornell.edu/cfr/text/21/1271.80" target="_blank" rel="noopener">21 CFR 1271.80(b)</a> · <a href="https://conceiveabilities.com/parents/egg-donor-cost" target="_blank" rel="noopener">ConceiveAbilities price page</a>, accessed Dec 2026 · <a href="https://sartcorsonline.com/Csr/Public?ClinicPKID=0&amp;newReport=True&amp;reportingYear=2023" target="_blank" rel="noopener">SART national summary 2023</a> (709 fresh-egg + 2,564 frozen-egg + 16,751 thawed-embryo recipient cycles) · <a href="https://www.manchester.ac.uk/about/news/less-than-3-us-women-in-100-accepted-to-be-egg-donors/" target="_blank" rel="noopener">University of Manchester on Cryos applicants</a> (2,443 applicants).</p>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="match" class="how">
-  <div class="wrap how-grid">
+<section class="chapter paper" id="problem">
+  <div class="shell split">
     <div>
-      <div class="sec-head reveal" style="margin-bottom:40px">
-        <div class="sec-num">02 — Zygos Match</div>
-        <h2>Every donor file, <em>read and checked.</em></h2>
-        <p>Match is software for the clinic's donor coordinator. Drop in the donor's packet; it tells you what blocks the cycle, who owns each fix, and what the family will really pay.</p>
-      </div>
-      <ol class="steps">
-        <li class="reveal d1"><h3>Claude reads every page</h3><p>Lab reports, carrier screens, psych evaluations, contracts and invoices become structured facts, each with the verbatim line it came from.</p></li>
-        <li class="reveal d2"><h3>Rules decide, with sources</h3><p>FDA 21 CFR 1271 test panels and windows, ASRM donor guidance, carrier matching and your clinic's own policy. Every flag links to the rule that raised it.</p></li>
-        <li class="reveal d3"><h3>People act and approve</h3><p>Actions are grouped by owner, ready to send. The physician still makes the eligibility call; Match makes sure nothing reaches them half done.</p></li>
-      </ol>
-      <div class="cta-row reveal d3" style="margin-top:38px"><a href="match/" class="btn btn-primary">Open the live demo <span class="arr">→</span></a></div>
+      <p class="kicker">The problem</p>
+      <h2>The family chose a donor. Then the waiting starts.</h2>
     </div>
-    <a class="preview reveal d2" href="match/#case-03" aria-label="Open the demo case for donor ZG-2103">
-      <div class="pv-top"><span class="pv-st">Blocked</span><span class="pv-id">Donor ZG-2103 → Family L.</span></div>
-      <ul>
-        <li class="b"><span>Blocker</span>Lab report DOB 2000-02-16 does not match the donor (2000-06-21)</li>
-        <li class="b"><span>Blocker</span>Chlamydia and gonorrhea missing from the panel</li>
-        <li class="w"><span>Review</span>Panel drawn 61 days before retrieval; the limit is 30</li>
-        <li class="w"><span>Review</span>USD 13,500 invoiced that the family never signed for</li>
-        <li class="t"><span>Waiting</span>Karyotype pending, expected Dec 18</li>
-      </ul>
-      <div class="pv-foot">18 documents · 55 checks · 3 synthetic cases <b>Open →</b></div>
-    </a>
-  </div>
-  <div class="wrap">
-    <div class="metrics reveal">
-      <div><b>Days</b>from match to clinical clearance</div>
-      <div><b>Hours</b>of coordinator time per donor case</div>
-      <div><b>Cases</b>sent back to the search after a late finding</div>
-      <div><b>Dollars</b>billed outside the signed quote</div>
-    </div>
-    <p class="srcnote reveal">What a pilot measures, before and after Match, on the clinic's own cases. We publish no improvement number until a clinic has measured one.</p>
-  </div>
-</section>
-
-<section id="lab">
-  <div class="wrap how-grid lab-grid">
-    <div class="scope reveal d2" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <defs>
-          <radialGradient id="oo" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff8a7a" stop-opacity=".55"/><stop offset=".55" stop-color="#c8102a" stop-opacity=".35"/><stop offset="1" stop-color="#5a0812" stop-opacity=".15"/></radialGradient>
-          <radialGradient id="nuc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a3d" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g class="ring" opacity=".55">
-          <circle cx="200" cy="200" r="186" fill="none" stroke="#ff2a3d" stroke-opacity=".25" stroke-dasharray="2 6"/>
-          <circle cx="200" cy="200" r="160" fill="none" stroke="#ff6b5a" stroke-opacity=".18"/>
-          <path d="M200 14v14M200 372v14M14 200h14M372 200h14" stroke="#ff6b5a" stroke-opacity=".6"/>
-        </g>
-        <circle cx="200" cy="200" r="98" fill="none" stroke="#ff6b5a" stroke-opacity=".35" stroke-width="10"/>
-        <circle cx="200" cy="200" r="88" fill="url(#oo)" stroke="#ff6b5a" stroke-opacity=".6"/>
-        <circle cx="185" cy="188" r="26" fill="url(#nuc)" opacity=".55"/>
-        <g fill="#ff6b5a" opacity=".5"><circle cx="230" cy="170" r="3"/><circle cx="215" cy="238" r="2.2"/><circle cx="160" cy="230" r="2.6"/><circle cx="245" cy="215" r="1.8"/><circle cx="170" cy="160" r="1.6"/></g>
-        <g stroke="#ffd0cb" stroke-linecap="round" fill="none" stroke-width="1.4">
-          <g opacity=".95"><ellipse cx="322" cy="150" rx="7" ry="5" fill="#ffd0cb"/><path d="M329 148c14-4 22 8 36 2"/></g>
-          <g opacity=".45"><ellipse cx="96" cy="300" rx="6" ry="4.5" fill="#ffd0cb"/><path d="M90 303c-12 6-20-4-32 4"/></g>
-          <g opacity=".45"><ellipse cx="118" cy="92" rx="6" ry="4.5" fill="#ffd0cb"/><path d="M112 89c-10-8-18 2-30-6"/></g>
-        </g>
-        <path d="M316 154 L280 178" stroke="#fff" stroke-dasharray="3 4" stroke-opacity=".8"/>
-        <circle cx="322" cy="150" r="16" fill="none" stroke="#fff" stroke-opacity=".9"/>
-      </svg>
-      <div class="scope-label" style="top:22%;right:-2%">sperm · <b>morphology</b></div>
-      <div class="scope-label" style="bottom:20%;left:-4%">embryo · <b>Gardner grade</b></div>
-    </div>
-    <div>
-      <div class="sec-head reveal" style="margin-bottom:34px">
-        <div class="sec-num">03 — Zygos Lab</div>
-        <h2>Which two cells <em>should meet?</em></h2>
-        <p>Lab is our research track on gamete selection. The working prototype scores sperm and embryo images with models trained only on public, openly licensed data, and ranks every pair. It is reproducible with one command.</p>
+    <div class="split-body">
+      <p class="intro">Between “we chose her” and the day her eggs are retrieved sit four parties, a dozen documents, federal test windows and a bill that grows. Today a coordinator holds it together with email, PDFs and memory.</p>
+      <div class="stats">
+        <div class="stat"><b>12+</b><p><strong>Documents from four senders.</strong> Agency, lab, genetic lab, psychologist, lawyers. Any one can be missing, outdated or about the wrong person.</p></div>
+        <div class="stat"><b>30 days</b><p><strong>Tests that expire.</strong> The FDA lets a donor's infectious-disease specimen be drawn up to 30 days before retrieval. Move the date and a clean panel stops counting.</p></div>
+        <div class="stat"><b>$23,950+</b><p><strong>Before the clinic bill.</strong> One agency's published price for a donor match, excluding all medical costs. New lines appear after the choice is made.</p></div>
       </div>
-      <div class="labstats reveal d1">
-        <div><b>0.885</b><span>macro-F1, sperm head morphology (4 classes, HuSHeM, 44 held-out images)</span></div>
-        <div><b>0.854</b><span>AUC, embryo quality ranking (Gardner ≥3BB, 279 held-out images, patient-disjoint)</span></div>
-      </div>
-      <div class="honest reveal d2">
-        <h3>What no one has yet</h3>
-        <p>No public dataset links a specific sperm, a specific oocyte and what happened when they met, and we found no published model that predicts that outcome. Today's pair ranking combines two single-cell models; it does not learn compatibility. Real compatibility needs consented, linked outcome data from clinics.</p>
-      </div>
-      <div class="cta-row reveal d3" style="margin-top:30px">
-        <a href="https://zygos-prototype.vercel.app" class="btn btn-ghost">Try the Lab prototype <span class="arr">→</span></a>
-        <a href="https://github.com/lucasbabur/zygos-prototype" class="btn btn-ghost">Methods and code</a>
-      </div>
+      <p class="sources">Sources: <a href="https://www.law.cornell.edu/cfr/text/21/1271.80">21 CFR 1271.80(b)</a> · <a href="https://conceiveabilities.com/parents/egg-donor-cost">ConceiveAbilities price page</a>, Dec 2026 · <a href="https://sartcorsonline.com/Csr/Public?ClinicPKID=0&amp;newReport=True&amp;reportingYear=2023">SART national summary 2023</a> (709 fresh-egg + 2,564 frozen-egg + 16,751 thawed-embryo recipient cycles) · <a href="https://www.manchester.ac.uk/about/news/less-than-3-us-women-in-100-accepted-to-be-egg-donors/">University of Manchester on Cryos applicants</a> (2,443 applicants).</p>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<section id="flywheel">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-num">04 — Why both</div>
-      <h2>Operations today, <em>science on top.</em></h2>
-      <p>Match earns its place in clinics now by saving coordinator time. The same files, with consent and de-identification, become the linked donor, gamete and outcome records that Lab needs to learn real compatibility.</p>
-    </div>
-    <div class="pipe">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <div class="node reveal d1">
-        <div class="dot"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></div>
-        <div><div class="tag">MATCH</div><h3>Donor file</h3><p>Every document read, checked, cleared by people.</p></div>
-      </div>
-      <div class="node reveal d1">
-        <div class="dot"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <div><div class="tag">CLINIC</div><h3>Cycle</h3><p>Retrieval on time, with a complete, clean record.</p></div>
-      </div>
-      <div class="node hot reveal d2">
-        <div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div>
-        <div><div class="tag">CONSENT</div><h3>Linked data</h3><p>Donor, gametes and outcomes, de-identified, with consent.</p></div>
-      </div>
-      <div class="node reveal d3">
-        <div class="dot"><svg viewBox="0 0 24 24"><path d="M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z"/></svg></div>
-        <div><div class="tag">LAB</div><h3>Learn</h3><p>Models trained on real pair outcomes, validated per clinic.</p></div>
-      </div>
-      <div class="node reveal d4">
-        <div class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></div>
-        <div><div class="tag">BACK</div><h3>Better selection</h3><p>Decision support returns to the embryologist's bench.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="who">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-num">05 — Who it's for</div>
-      <h2>Built for the people <em>holding the file.</em></h2>
-    </div>
-    <div class="aud reveal d1">
+<section class="chapter oat" id="match">
+  <div class="shell">
+    <div class="head-row">
       <div>
-        <div class="k">Buyer</div>
+        <p class="kicker">Zygos Match</p>
+        <h2>Every donor file, read and checked.</h2>
+      </div>
+      <p class="intro">Software for the clinic's donor coordinator. Drop in the donor's packet; it tells you what blocks the cycle, who owns each fix, and what the family will really pay.</p>
+    </div>
+
+    <div class="plates">
+      <article class="plate">
+        <div class="art art-read" aria-hidden="true">
+          <div class="doc"><i></i><i></i><i class="hl"></i><i></i><i class="short"></i></div>
+          <div class="quote">“Specimen collection date: 11/30/2026”</div>
+        </div>
+        <h3>Claude reads every page</h3>
+        <p>Lab reports, carrier screens, psych evaluations, contracts and invoices become structured facts, each with the exact line it came from.</p>
+      </article>
+      <article class="plate">
+        <div class="art art-rule" aria-hidden="true">
+          <div class="timeline"><span class="tick a">Draw<br>Nov 30</span><span class="tick b">Window opens<br>Dec 21</span><span class="tick c">Retrieval<br>Jan 20</span><i class="win"></i></div>
+          <div class="verdict"><i class="d warn"></i>51 days before retrieval. Limit 30.</div>
+        </div>
+        <h3>Rules decide, with sources</h3>
+        <p>FDA 21 CFR 1271 test panels and windows, ASRM donor guidance, carrier matching and the clinic's own policy. Every flag links to its rule.</p>
+      </article>
+      <article class="plate">
+        <div class="art art-route" aria-hidden="true">
+          <div class="owner"><b>Clinic</b>Redraw the panel after Dec 21</div>
+          <div class="owner"><b>Agency</b>Send the partner’s CFTR screen</div>
+          <div class="owner"><b>Family</b>Approve or dispute USD 13,500</div>
+        </div>
+        <h3>People act and approve</h3>
+        <p>Actions are grouped by owner, ready to send. The physician still makes the eligibility call; Match makes sure nothing reaches them half done.</p>
+      </article>
+    </div>
+
+    <div class="measure">
+      <div>
+        <h3>What a pilot measures</h3>
+        <p>Before and after Match, on the clinic's own cases. We publish no improvement number until a clinic has measured one.</p>
+        <a href="match/" class="pill pill-dark">Open the live demo</a>
+      </div>
+      <ul class="ruled">
+        <li><b>Days</b>from match to clinical clearance</li>
+        <li><b>Hours</b>of coordinator time per donor case</li>
+        <li><b>Cases</b>sent back to the search after a late finding</li>
+        <li><b>Dollars</b>billed outside the signed quote</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter espresso" id="lab">
+  <div class="shell split">
+    <div>
+      <p class="kicker">Zygos Lab</p>
+      <h2>Which two cells should meet?</h2>
+      <p class="intro">Our research track on gamete selection. The working prototype scores sperm and embryo images with models trained only on public, openly licensed data, and ranks every pair. It reproduces with one command.</p>
+      <div class="actions">
+        <a href="https://zygos-prototype.vercel.app" class="pill pill-white">Try the Lab prototype</a>
+        <a href="https://github.com/lucasbabur/zygos-prototype" class="pill pill-outline">Methods and code</a>
+      </div>
+    </div>
+    <div class="split-body">
+      <div class="stats on-dark">
+        <div class="stat"><b>0.885</b><p><strong>Macro-F1 on sperm head shape.</strong> Four classes, HuSHeM dataset, 44 held-out images.</p></div>
+        <div class="stat"><b>0.854</b><p><strong>AUC ranking embryo quality.</strong> Gardner grade 3BB or better, 279 held-out images, no patient in both train and test.</p></div>
+      </div>
+      <div class="caveat">
+        <h3>What no one has yet</h3>
+        <p>No public dataset links a specific sperm, a specific oocyte and what happened when they met, and we found no published model that predicts that outcome. Today's pair ranking combines two single-cell models; it does not learn compatibility. That needs consented, linked outcome data from clinics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter paper" id="why">
+  <div class="shell">
+    <div class="head-row">
+      <div>
+        <p class="kicker">Why both</p>
+        <h2>Operations today, science on top.</h2>
+      </div>
+      <p class="intro">Match earns its place in clinics now by saving coordinator time. The same files, with consent and de-identification, become the linked donor, gamete and outcome records Lab needs to learn real compatibility.</p>
+    </div>
+    <ol class="loop">
+      <li><span>Match</span><h3>Donor file</h3><p>Every document read, checked and cleared by people.</p></li>
+      <li><span>Clinic</span><h3>Cycle</h3><p>Retrieval on time, with a complete record.</p></li>
+      <li class="key"><span>Consent</span><h3>Linked data</h3><p>Donor, gametes and outcomes, de-identified.</p></li>
+      <li><span>Lab</span><h3>Learn</h3><p>Models trained on real pair outcomes, validated per clinic.</p></li>
+      <li><span>Back to the bench</span><h3>Better selection</h3><p>Decision support for the embryologist.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter oat" id="who">
+  <div class="shell">
+    <p class="kicker">Who it's for</p>
+    <h2>Built for the people holding the file.</h2>
+    <div class="ruled-grid">
+      <div>
+        <span class="role">Buyer</span>
         <h3>Clinic donor coordinators</h3>
         <p>The person between agency, lab, physician and family.</p>
         <ul><li>One readiness view per donor</li><li>Test windows recomputed when dates move</li><li>Actions grouped by owner, ready to send</li></ul>
       </div>
       <div>
-        <div class="k">Partner</div>
+        <span class="role">Partner</span>
         <h3>Agencies and egg banks</h3>
         <p>Fewer files bounced back, fewer matches lost late.</p>
         <ul><li>Catch gaps before the clinic does</li><li>Quotes that match the invoice</li><li>Faster path from match to cycle</li></ul>
       </div>
       <div>
-        <div class="k">Beneficiary</div>
+        <span class="role">Beneficiary</span>
         <h3>Intended parents</h3>
         <p>People who already chose, and now wait.</p>
         <ul><li>Fewer restarts after a late finding</li><li>No fee they never agreed to</li><li>A clearer date for the cycle</li></ul>
@@ -491,173 +219,40 @@ footer .logo svg{width:22px;height:22px}
   </div>
 </section>
 
-<section id="founder" style="padding-top:20px">
-  <div class="wrap">
-    <div class="founder reveal">
-      <div class="mono-avatar" aria-hidden="true">MX</div>
-      <div>
-        <div class="role">Founder</div>
-        <h3>Millena Xavier</h3>
-        <p>Millena founded Zygos to make donor-egg IVF faster and more honest for the families going through it, starting with the coordination work that decides whether a cycle starts on time, and building toward AI that helps choose the cells that meet.</p>
-      </div>
+<section class="chapter paper" id="founder">
+  <div class="shell founder">
+    <div class="monogram" aria-hidden="true">MX</div>
+    <div>
+      <p class="kicker">Founder</p>
+      <h2>Millena Xavier</h2>
+      <p class="intro">Millena founded Zygos to make donor-egg IVF faster and more honest for the families going through it, starting with the coordination work that decides whether a cycle starts on time, and building toward AI that helps choose the cells that meet.</p>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="sec-num reveal" style="justify-content:center">06 — Pilot</div>
-    <h2 class="reveal d1">Give us ten <em>closed donor files.</em></h2>
-    <p class="reveal d2">We run them through Match, measure what it would have caught and when, and hand the clinic the numbers. Partnerships, clinic pilots and research collaborations: reach out to Millena.</p>
-    <div class="chips reveal d3"><span class="chip">Clinic pilots</span><span class="chip">Agencies &amp; egg banks</span><span class="chip">Research data partners</span><span class="chip">Investors</span></div>
-    <div class="cta-row reveal d4" style="justify-content:center"><a href="match/" class="btn btn-primary">See the demo first <span class="arr">→</span></a></div>
+<section class="closing" id="contact">
+  <div class="shell">
+    <h2>Give us ten closed donor files.</h2>
+    <p>We run them through Match, measure what it would have caught and when, and hand the clinic the numbers. Clinic pilots, agencies, research data partners and investors: reach out to Millena.</p>
+    <a href="match/" class="pill pill-white">See the demo first</a>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="footer">
+  <div class="shell">
     <a href="#top" class="logo">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="9" fill="none" stroke="#ff2a3d" stroke-width="1.6"/><circle cx="20" cy="16" r="9" fill="none" stroke="#ff6b5a" stroke-width="1.6"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
       Zygos
     </a>
-    <span>AI for donor-egg IVF · Founded by Millena Xavier · Prototypes, not medical devices</span>
+    <nav aria-label="Footer"><a href="match/">Match demo</a><a href="https://zygos-prototype.vercel.app">Lab prototype</a><a href="https://github.com/lucasbabur/zygos-prototype">Code</a></nav>
+  </div>
+  <div class="shell footer-row">
+    <span>AI for donor-egg IVF · Founded by Millena Xavier</span>
+    <span>Prototypes, not medical devices</span>
   </div>
 </footer>
 
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // nav state
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 30);
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  // reveal
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // hero canvas: two cells drifting together and fusing, with microscopy particles
-  const cv = document.getElementById('cells'), ctx = cv.getContext('2d');
-  let W, H, dpr, parts = [];
-  const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(90, W * H / 14000));
-    parts = Array.from({length:n}, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: Math.random() * 2.2 + .4, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
-      a: Math.random() * .5 + .1
-    }));
-  };
-  resize(); addEventListener('resize', resize);
-
-  const cell = (x, y, r, hue, t, seed) => {
-    // membrane glow
-    const g = ctx.createRadialGradient(x - r * .3, y - r * .35, r * .05, x, y, r * 1.6);
-    g.addColorStop(0, `hsla(${hue},100%,72%,.55)`);
-    g.addColorStop(.45, `hsla(${hue},90%,45%,.28)`);
-    g.addColorStop(.7, `hsla(${hue},90%,30%,.08)`);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 1.6, 0, 7); ctx.fill();
-    // wobbling membrane
-    ctx.beginPath();
-    for (let i = 0; i <= 64; i++) {
-      const a = i / 64 * Math.PI * 2;
-      const w = 1 + .025 * Math.sin(a * 5 + t * .9 + seed) + .015 * Math.sin(a * 9 - t * 1.3);
-      const px = x + Math.cos(a) * r * w, py = y + Math.sin(a) * r * w;
-      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-    }
-    ctx.closePath();
-    ctx.strokeStyle = `hsla(${hue},100%,70%,.55)`; ctx.lineWidth = 1.4; ctx.stroke();
-    // zona ring
-    ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, 7);
-    ctx.strokeStyle = `hsla(${hue},100%,65%,.14)`; ctx.lineWidth = r * .09; ctx.stroke();
-    // nucleus
-    const nx = x - r * .18 + Math.sin(t * .5 + seed) * r * .05, ny = y - r * .12;
-    const ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, r * .32);
-    ng.addColorStop(0, 'rgba(255,240,238,.85)'); ng.addColorStop(.4, `hsla(${hue},100%,70%,.4)`); ng.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, r * .32, 0, 7); ctx.fill();
-    // granules
-    for (let k = 0; k < 14; k++) {
-      const a = k * 2.399 + seed, d = r * (.35 + .5 * ((k * 37 % 11) / 11));
-      ctx.fillStyle = `hsla(${hue},100%,80%,.35)`;
-      ctx.beginPath(); ctx.arc(x + Math.cos(a + t * .05) * d, y + Math.sin(a + t * .05) * d, 1.2 + (k % 3) * .5, 0, 7); ctx.fill();
-    }
-  };
-
-  const draw = ms => {
-    const t = ms / 1000;
-    ctx.clearRect(0, 0, W, H);
-    // background bloom
-    const mobile = W < 700;
-    const cx = mobile ? W * .5 : W * .68, cy = mobile ? 200 : H * .5;
-    const R = mobile ? Math.min(W * .2, 80) : Math.min(W, H) * .2;
-    const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 4);
-    bg.addColorStop(0, 'rgba(200,16,42,.28)'); bg.addColorStop(.5, 'rgba(120,10,25,.1)'); bg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-    // particles
-    for (const p of parts) {
-      if (!reduce) { p.x += p.vx; p.y += p.vy; }
-      if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5;
-      if (p.y < -5) p.y = H + 5; if (p.y > H + 5) p.y = -5;
-      ctx.fillStyle = `rgba(255,110,110,${p.a})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
-    }
-
-    // approach / fuse cycle (14s)
-    const cyc = reduce ? .42 : (t % 14) / 14;
-    const ease = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
-    let sep = cyc < .55 ? 1 - ease(cyc / .55) : cyc < .8 ? 0 : ease((cyc - .8) / .2);
-    sep = .3 + sep * .7;
-    const off = R * 1.25 * sep;
-    const ang = -.35;
-    const ax = cx - Math.cos(ang) * off, ay = cy - Math.sin(ang) * off;
-    const bx = cx + Math.cos(ang) * off * .9, by = cy + Math.sin(ang) * off * .9;
-
-    // connection filament
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const close = 1 - sep;
-    const lg = ctx.createLinearGradient(ax, ay, bx, by);
-    lg.addColorStop(0, 'rgba(255,42,61,0)'); lg.addColorStop(.5, `rgba(255,200,190,${.15 + close * .6})`); lg.addColorStop(1, 'rgba(255,42,61,0)');
-    ctx.strokeStyle = lg; ctx.lineWidth = 1 + close * 2;
-    ctx.beginPath(); ctx.moveTo(ax, ay);
-    ctx.quadraticCurveTo(cx, cy - R * .25 * Math.sin(t), bx, by); ctx.stroke();
-
-    cell(ax, ay, R, 354, t, 0);
-    cell(bx, by, R * .78, 8, t, 2.1);
-
-    // fusion flare
-    if (close > .4) {
-      const k = (close - .4) / .3;
-      const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.2);
-      fg.addColorStop(0, `rgba(255,235,230,${.5 * k})`); fg.addColorStop(.3, `rgba(255,42,61,${.35 * k})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cy, R * 1.2, 0, 7); ctx.fill();
-    }
-    ctx.restore();
-
-    // HUD: score readout
-    if (!mobile) {
-      const done = Math.round(12 + close * 6);
-      ctx.font = '500 11px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(255,107,90,.85)';
-      const hx = cx + R * 1.5, hy = cy - R * 1.25;
-      ctx.strokeStyle = 'rgba(255,107,90,.35)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(hx - 6, hy + 6); ctx.lineTo(hx + 110, hy + 6); ctx.stroke();
-      ctx.fillText('DONOR FILE  ' + done + '/18 CLEAR', hx, hy);
-    }
-    if (!reduce) requestAnimationFrame(draw);
-  };
-  requestAnimationFrame(draw);
-  if (reduce) addEventListener('resize', () => requestAnimationFrame(draw));
-})();
-</script>
 </body>
 </html>
