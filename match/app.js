@@ -24,13 +24,10 @@ function results() {
 }
 
 function render() {
-  const el = document.activeElement;
-  const focused = el?.id === "ret" ? "#ret" : el?.dataset.shift ? `[data-shift="${el.dataset.shift}"]` : el?.dataset.i ? `[data-i="${el.dataset.i}"]` : null;
   const all = results();
   renderKpis(all);
   renderList(all);
   renderDetail(state.cases[state.active], all[state.active]);
-  if (focused) document.querySelector(focused)?.focus({ preventScroll: true });
 }
 
 function renderKpis(all) {
@@ -68,7 +65,7 @@ function renderList(all) {
 
 function evidenceHtml(ev) {
   if (!ev.length) return `<p class="none">No document supports this item.</p>`;
-  return ev.map((e) => `<div class="ev"><q>${esc(e.quote)}</q><a href="${esc(e.doc.file)}" target="_blank" rel="noopener">${esc(e.doc.title)}&nbsp;↗</a></div>`).join("");
+  return ev.map((e) => `<div class="ev"><q>${esc(e.quote)}</q><a href="${esc(e.doc.file)}" target="_blank" rel="noopener">${esc(e.doc.title)} ↗</a></div>`).join("");
 }
 
 function renderDetail(c, r) {
@@ -84,7 +81,7 @@ function renderDetail(c, r) {
       ${rows.map((x) => `<details class="chk ${x.state}">
         <summary><span class="tag ${x.state}">${STATE_LABEL[x.state]}</span><span class="lbl">${esc(x.label)}</span><span class="det">${esc(x.detail)}</span></summary>
         <div class="src">
-          <p class="rule">Rule: ${x.rule.url ? `<a href="${x.rule.url}" target="_blank" rel="noopener">${esc(x.rule.label)}&nbsp;↗</a>` : esc(x.rule.label)}</p>
+          <p class="rule">Rule: ${x.rule.url ? `<a href="${x.rule.url}" target="_blank" rel="noopener">${esc(x.rule.label)} ↗</a>` : esc(x.rule.label)}</p>
           ${evidenceHtml(x.evidence)}
         </div>
       </details>`).join("")}
@@ -120,9 +117,9 @@ function renderDetail(c, r) {
       <div class="date">
         <label for="ret">Planned retrieval</label>
         <div class="dctl">
-          <button type="button" data-shift="-7" aria-label="−7d, one week earlier">−7d</button>
+          <button type="button" data-shift="-7" aria-label="One week earlier">−7d</button>
           <input type="date" id="ret" value="${retrieval}">
-          <button type="button" data-shift="7" aria-label="+7d, one week later">+7d</button>
+          <button type="button" data-shift="7" aria-label="One week later">+7d</button>
         </div>
         <span class="win">Infectious-disease draws must fall on or after ${fmt(r.windowStart)}</span>
       </div>
@@ -137,7 +134,7 @@ function renderDetail(c, r) {
         ${feesHtml}
         <section class="docs">
           <h3>Documents in this file</h3>
-          <ul>${c.docs.map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.title)}&nbsp;↗</a><span>${esc(d.issuer)}</span></li>`).join("")}</ul>
+          <ul>${c.docs.map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.title)} ↗</a><span>${esc(d.issuer)}</span></li>`).join("")}</ul>
         </section>
       </div>
     </div>`;
