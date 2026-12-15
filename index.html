@@ -7,18 +7,17 @@
 <meta name="description" content="Zygos builds AI for donor-egg IVF: Zygos Match gets a chosen donor to retrieval without expired tests or unquoted fees; Zygos Lab researches gamete selection.">
 <meta name="theme-color" content="#072d35">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23361700'/%3E%3Ccircle cx='13' cy='16' r='6.5' fill='none' stroke='%23fbfaf8' stroke-width='2'/%3E%3Ccircle cx='19' cy='16' r='6.5' fill='none' stroke='%23fbfaf8' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header class="hero" id="top">
-  <img class="hero-img" src="assets/hero.webp" alt="" width="2048" height="1152" fetchpriority="high">
+  <img class="hero-img" src="assets/hero.webp" srcset="assets/hero-1100.webp 1100w, assets/hero.webp 2048w" sizes="(max-width:900px) 620px, (max-width:1180px) 1180px, 100vw" alt="" width="2048" height="1152" fetchpriority="high">
   <nav class="nav" aria-label="Main">
-    <a href="#top" class="logo" aria-label="Zygos home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
+    <a href="#top" class="logo">
+      <svg viewBox="4 7 24 18" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
       Zygos
     </a>
     <div class="nav-links">
@@ -29,7 +28,7 @@
     <a href="match/" class="pill pill-dark">Try the demo</a>
   </nav>
 
-  <div class="hero-copy">
+  <div class="shell hero-copy">
     <h1>Donor-egg IVF, <br>without the surprises.</h1>
     <p>Zygos reads every document in an egg donor's file, checks it against federal rules for the planned retrieval date, and tells the clinic what will stop the cycle before it does.</p>
     <div class="actions">
@@ -38,30 +37,27 @@
     </div>
   </div>
 
-  <div class="proof">
+  <div class="shell"><div class="proof">
     <div><b>20,024</b><span>US donor-egg recipient cycles in 2023</span></div>
     <div><b>2.5%</b><span>of applicants accepted at one US egg bank</span></div>
     <div><b>30 days</b><span>FDA window for a donor's test draw</span></div>
-  </div>
+  </div></div>
 </header>
 
 <main>
 
 <section class="chapter paper" id="problem">
-  <div class="shell split">
-    <div>
-      <p class="kicker">The problem</p>
+  <div class="shell">
+    <div class="head-row">
       <h2>The family chose a donor. Then the waiting starts.</h2>
-    </div>
-    <div class="split-body">
       <p class="intro">Between “we chose her” and the day her eggs are retrieved sit four parties, a dozen documents, federal test windows and a bill that grows. Today a coordinator holds it together with email, PDFs and memory.</p>
-      <div class="stats">
-        <div class="stat"><b>12+</b><p><strong>Documents from four senders.</strong> Agency, lab, genetic lab, psychologist, lawyers. Any one can be missing, outdated or about the wrong person.</p></div>
-        <div class="stat"><b>30 days</b><p><strong>Tests that expire.</strong> The FDA lets a donor's infectious-disease specimen be drawn up to 30 days before retrieval. Move the date and a clean panel stops counting.</p></div>
-        <div class="stat"><b>$23,950+</b><p><strong>Before the clinic bill.</strong> One agency's published price for a donor match, excluding all medical costs. New lines appear after the choice is made.</p></div>
-      </div>
-      <p class="sources">Sources: <a href="https://www.law.cornell.edu/cfr/text/21/1271.80">21 CFR 1271.80(b)</a> · <a href="https://conceiveabilities.com/parents/egg-donor-cost">ConceiveAbilities price page</a>, Dec 2026 · <a href="https://sartcorsonline.com/Csr/Public?ClinicPKID=0&amp;newReport=True&amp;reportingYear=2023">SART national summary 2023</a> (709 fresh-egg + 2,564 frozen-egg + 16,751 thawed-embryo recipient cycles) · <a href="https://www.manchester.ac.uk/about/news/less-than-3-us-women-in-100-accepted-to-be-egg-donors/">University of Manchester on Cryos applicants</a> (2,443 applicants).</p>
     </div>
+    <div class="stats">
+      <div class="stat"><b>12+</b><h3>Documents from four senders</h3><p>Agency, lab, genetic lab, psychologist, lawyers. Any one can be missing, outdated or about the wrong person.</p></div>
+      <div class="stat"><b>30 days</b><h3>Tests that expire</h3><p>The FDA lets a donor's infectious-disease specimen be drawn up to 30 days before retrieval. Move the date and a clean panel stops counting.</p></div>
+      <div class="stat"><b>$23,950+</b><h3>Before the clinic bill</h3><p>One agency's published price for a donor match, excluding all medical costs. New lines appear after the choice is made.</p></div>
+    </div>
+    <p class="sources">Sources: <a href="https://www.law.cornell.edu/cfr/text/21/1271.80">21 CFR 1271.80(b)</a> · <a href="https://conceiveabilities.com/parents/egg-donor-cost">ConceiveAbilities price page</a>, Dec 2026 · <a href="https://sartcorsonline.com/Csr/Public?ClinicPKID=0&amp;newReport=True&amp;reportingYear=2023">SART national summary 2023</a> (709 fresh-egg + 2,564 frozen-egg + 16,751 thawed-embryo recipient cycles) · <a href="https://www.manchester.ac.uk/about/news/less-than-3-us-women-in-100-accepted-to-be-egg-donors/">University of Manchester on Cryos applicants</a> (2,443 applicants).</p>
   </div>
 </section>
 
@@ -75,61 +71,66 @@
       <p class="intro">Software for the clinic's donor coordinator. Drop in the donor's packet; it tells you what blocks the cycle, who owns each fix, and what the family will really pay.</p>
     </div>
 
-    <div class="vignette" aria-label="Example: three documents from one donor file and what Zygos found">
-      <div class="slip s1">
+    <div class="vignette" role="group" aria-label="Example: three documents from one donor file and what Zygos found">
+      <div class="slip">
         <span class="slip-k">Donor profile</span>
         <span class="slip-v">Born Jun 21, 2000</span>
         <span class="slip-src">Bloom Donor Partners</span>
       </div>
-      <div class="slip s2">
+      <div class="slip">
         <span class="slip-k">Infectious disease report</span>
-        <span class="slip-v">Born Feb 16, 2000</span>
-        <span class="slip-src">Meridian Clinical Labs · drawn Dec 4</span>
+        <span class="slip-v">Born <span class="bad">Feb 16</span>, 2000</span>
+        <span class="slip-src">Meridian Clinical Labs, drawn Dec 4</span>
       </div>
-      <div class="slip s3">
+      <div class="slip">
         <span class="slip-k">Invoice</span>
-        <span class="slip-v">USD 36,450</span>
-        <span class="slip-src">Bloom Donor Partners · quote was 22,950</span>
+        <span class="slip-v">USD <span class="bad">36,450</span></span>
+        <span class="slip-src">Signed quote was USD 22,950</span>
       </div>
-      <svg class="route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M165 0 C165 70, 500 40, 500 120"/><path d="M500 0 L500 120"/><path d="M835 0 C835 70, 500 40, 500 120"/>
+      <svg class="route" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M158 0V28H842V0M500 0V56"/>
       </svg>
       <div class="result">
-        <div class="result-h"><span class="state blocked">Blocked</span><span>Donor ZG-2103 → Family L.</span></div>
+        <div class="result-h"><span class="state">Blocked</span><span>Donor ZG-2103 → Family&nbsp;L.</span></div>
         <ul>
-          <li><i class="d block"></i>Lab report birth date does not match the donor</li>
-          <li><i class="d block"></i>Chlamydia and gonorrhea missing from the panel</li>
-          <li><i class="d warn"></i>Panel drawn 61 days before retrieval; the limit is 30</li>
-          <li><i class="d warn"></i>USD 13,500 invoiced that the family never signed for</li>
+          <li class="block">Lab report birth date does not match the donor</li>
+          <li class="block">Chlamydia and gonorrhea missing from the panel</li>
+          <li>Panel drawn 61 days before retrieval; the limit is 30</li>
+          <li>USD&nbsp;13,500 invoiced that the family never signed for</li>
         </ul>
       </div>
     </div>
 
     <div class="plates">
       <article class="plate">
-        <div class="art art-read" aria-hidden="true">
-          <div class="doc"><i></i><i></i><i class="hl"></i><i></i><i class="short"></i></div>
-          <div class="quote">“Specimen collection date: 11/30/2026”</div>
+        <div class="art" aria-hidden="true">
+          <div class="card page"><i></i><i></i><mark>Specimen collected: 11/30/2026</mark><i></i><i></i><i></i></div>
         </div>
-        <h3>Claude reads every page</h3>
-        <p>Lab reports, carrier screens, psych evaluations, contracts and invoices become structured facts, each with the exact line it came from.</p>
+        <div class="plate-copy">
+          <h3>Claude reads every page</h3>
+          <p>Lab reports, carrier screens, psych evaluations, contracts and invoices become structured facts, each with the exact line it came from.</p>
+        </div>
       </article>
       <article class="plate">
-        <div class="art art-rule" aria-hidden="true">
-          <div class="timeline"><span class="tick a">Draw<br>Nov 30</span><span class="tick b">Window opens<br>Dec 21</span><span class="tick c">Retrieval<br>Jan 20</span><i class="win"></i></div>
-          <div class="verdict"><i class="d warn"></i>51 days before retrieval. Limit 30.</div>
+        <div class="art" aria-hidden="true">
+          <div class="days"><span class="a"><b>Nov 30</b>Drawn</span><span class="b"><b>Dec 21</b>Window opens</span><span class="c"><b>Jan 20</b>Retrieval</span></div>
+          <div class="card verdict">Drawn 51 days before retrieval. Limit 30.</div>
         </div>
-        <h3>Rules decide, with sources</h3>
-        <p>FDA 21 CFR 1271 test panels and windows, ASRM donor guidance, carrier matching and the clinic's own policy. Every flag links to its rule.</p>
+        <div class="plate-copy">
+          <h3>Rules decide, with sources</h3>
+          <p>FDA 21 CFR 1271 test panels and windows, ASRM donor guidance, carrier matching and the clinic's own policy. Every flag links to its rule.</p>
+        </div>
       </article>
       <article class="plate">
-        <div class="art art-route" aria-hidden="true">
-          <div class="owner"><b>Clinic</b>Redraw the panel after Dec 21</div>
-          <div class="owner"><b>Agency</b>Send the partner’s CFTR screen</div>
-          <div class="owner"><b>Family</b>Approve or dispute USD 13,500</div>
+        <div class="art owners" aria-hidden="true">
+          <div class="card owner"><b>Clinic</b><span>Redraw after Dec&nbsp;21</span></div>
+          <div class="card owner"><b>Agency</b><span>Send partner’s CFTR screen</span></div>
+          <div class="card owner"><b>Family</b><span>Approve or dispute $13,500</span></div>
         </div>
-        <h3>People act and approve</h3>
-        <p>Actions are grouped by owner, ready to send. The physician still makes the eligibility call; Match makes sure nothing reaches them half done.</p>
+        <div class="plate-copy">
+          <h3>People act and approve</h3>
+          <p>Actions are grouped by owner, ready to send. The physician still makes the eligibility call; Match makes sure nothing reaches them half done.</p>
+        </div>
       </article>
     </div>
 
@@ -149,7 +150,7 @@
   </div>
 </section>
 
-<section class="chapter espresso" id="lab">
+<section class="chapter petrol" id="lab">
   <div class="shell split">
     <div>
       <p class="kicker">Zygos Lab</p>
@@ -161,9 +162,9 @@
       </div>
     </div>
     <div class="split-body">
-      <div class="stats on-dark">
-        <div class="stat"><b>0.885</b><p><strong>Macro-F1 on sperm head shape.</strong> Four classes, HuSHeM dataset, 44 held-out images.</p></div>
-        <div class="stat"><b>0.854</b><p><strong>AUC ranking embryo quality.</strong> Gardner grade 3BB or better, 279 held-out images, no patient in both train and test.</p></div>
+      <div class="stats">
+        <div class="stat"><b>0.885</b><h3>Macro-F1 on sperm head shape</h3><p>Four classes, HuSHeM dataset, <span class="nb">44 held-out</span> images.</p></div>
+        <div class="stat"><b>0.854</b><h3>AUC ranking embryo quality</h3><p>Gardner grade 3BB or better, <span class="nb">279 held-out</span> images, no patient in both train and test.</p></div>
       </div>
       <div class="caveat">
         <h3>What no one has yet</h3>
@@ -177,7 +178,6 @@
   <div class="shell">
     <div class="head-row">
       <div>
-        <p class="kicker">Why both</p>
         <h2>Operations today, science on top.</h2>
       </div>
       <p class="intro">Match earns its place in clinics now by saving coordinator time. The same files, with consent and de-identification, become the linked donor, gamete and outcome records Lab needs to learn real compatibility.</p>
@@ -194,23 +194,19 @@
 
 <section class="chapter oat" id="who">
   <div class="shell">
-    <p class="kicker">Who it's for</p>
     <h2>Built for the people holding the file.</h2>
-    <div class="ruled-grid">
+    <div class="people">
       <div>
-        <span class="role">Buyer</span>
         <h3>Clinic donor coordinators</h3>
         <p>The person between agency, lab, physician and family.</p>
         <ul><li>One readiness view per donor</li><li>Test windows recomputed when dates move</li><li>Actions grouped by owner, ready to send</li></ul>
       </div>
       <div>
-        <span class="role">Partner</span>
         <h3>Agencies and egg banks</h3>
         <p>Fewer files bounced back, fewer matches lost late.</p>
         <ul><li>Catch gaps before the clinic does</li><li>Quotes that match the invoice</li><li>Faster path from match to cycle</li></ul>
       </div>
       <div>
-        <span class="role">Beneficiary</span>
         <h3>Intended parents</h3>
         <p>People who already chose, and now wait.</p>
         <ul><li>Fewer restarts after a late finding</li><li>No fee they never agreed to</li><li>A clearer date for the cycle</li></ul>
@@ -233,14 +229,13 @@
 <footer class="footer">
   <div class="shell">
     <a href="#top" class="logo">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
+      <svg viewBox="4 7 24 18" aria-hidden="true"><circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/></svg>
       Zygos
     </a>
     <nav aria-label="Footer"><a href="match/">Match demo</a><a href="https://zygos-prototype.vercel.app">Lab prototype</a><a href="https://github.com/lucasbabur/zygos-prototype">Code</a></nav>
   </div>
   <div class="shell footer-row">
-    <span>AI for donor-egg IVF</span>
-    <span>Prototypes, not medical devices · Photographs are AI-generated illustrations</span>
+    <p>Prototypes, not medical devices. Photographs are AI-generated illustrations.</p>
   </div>
 </footer>
 
